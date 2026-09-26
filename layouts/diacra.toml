@@ -1,18 +1,25 @@
 # Kalamine keyboard layout descriptor for Diacra.
 #
-# Based on EurKEY with AltGr WEur vowel diacritic placements.
+# This layout was inspired by most of the letter placements of AltGr-WEur, since
+# their positions was well explained and justified by the author with reasonable
+# and well thought mnemonics. However, the choices of some punctuation, dead
+# diacritics and others, might have changes.
 #
-# The Greek "layer" in EurKEY is a dead-key prefix, not a normal modifier
-# layer: AltGr+m emits dead_greek, then the next letter composes Greek.
+# The main issue with AltGr-WEur is the omission of the middledot/interpunct
+# (·), a character used in Catalan (not often, but for very important words:
+# https://en.wikipedia.org/wiki/Ll#L_with_middle_dot). The alternative, ŀ, would
+# be rarely acceptable, as it's discouraged in modern Catalan. AltGr-WEur also
+# lacks ª and º, two characters that I personaly dislike and people don't use
+# that much in Spanish, but which I feel are ortographically correct and
+# necessary, and IMHO more important than a limited set of superscript numbers
+# (² and ³, but not ¹ or any other number).
 #
-# Missing characters from EurKEY (replaced by Altgr WEur mappings):
-# - · (was AltGr+;) replaced by ô from Altgr WEur
-# - ×/÷ (were AltGr+/Shift+AltGr+=) replaced by °/*˚ from Altgr WEur
-# - þ/Þ (was AltGr+T) replaced by ø/Ø from Altgr WEur
-# - ð/Ð (was AltGr+D) replaced by é/É from Altgr WEur
-# - § (was Shift+AltGr+S) - no replacement found, character missing
-# - … (was Shift+AltGr+/) - no replacement found, character missing
-# - ĳ/Ĳ (was AltGr+\) - now on ISO IntlBackslash key
+# Since Catalan and Spanish were a bit left out, I decided to reverse that, and
+# aim a bit more for "southern" European languages. That is, if I had to
+# sacrifice characters like Ð and Þ (only used in Icelandic and Faroese) to
+# worse positions, I would do so. One keyboard layout suiting absolutely
+# everyone in Europe is not necessarily the best way, and sometimes a bit of
+# fragmentation is better than something suboptimal for everyone.
 #
 name        = "Diacra"
 name8       = "diacra"
