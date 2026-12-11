@@ -52,8 +52,8 @@
 
 - char: '*^'
   name: circumflex
-  base: AaCcEeGgHhIiJjOoSsUuWwYyZz0123456789()+-=
-  alt:  ÂâĈĉÊêĜĝĤĥÎîĴĵÔôŜŝÛûŴŵŶŷẐẑ⁰¹²³⁴⁵⁶⁷⁸⁹⁽⁾⁺⁻⁼
+  base: AaCcEeGgHhIiJjOoSsUuWwYyZz0123456789()+-=.
+  alt:  ÂâĈĉÊêĜĝĤĥÎîĴĵÔôŜŝÛûŴŵŶŷẐẑ⁰¹²³⁴⁵⁶⁷⁸⁹⁽⁾⁺⁻⁼·
   alt_space: '^'  # U+005E CIRCUMFLEX ACCENT
   alt_self:  '^'  # U+005E CIRCUMFLEX ACCENT
 
@@ -103,8 +103,8 @@
   name: abovering
   base: AaUuwy
   alt:  ÅåŮůẘẙ
-  alt_space: '˚'  # U+02DA RING ABOVE
-  alt_self:  '˚'  # U+02DA RING ABOVE
+  alt_space: '°'  # U+00B0 DEGREE SIGN, as in X11 Compose
+  alt_self:  '°'  # U+00B0 DEGREE SIGN
 
 - char: '*¸'
   name: cedilla

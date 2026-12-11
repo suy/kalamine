@@ -797,6 +797,7 @@ def test_intl():
         <action id="ab09_.">
           <when state="none"       output="." />
           <when state="1dk"        output="…" />
+          <when state="circumflex" output="·" />
         </action>
         <action id="ab09_x003e">
           <when state="none"       output="&#x003e;" />
@@ -912,7 +913,7 @@ def test_prog():
         <key code="45"  action="ab06_n" />
         <key code="46"  action="ab07_m" />
         <key code="43"  output="," />
-        <key code="47"  output="." />
+        <key code="47"  action="ab09_." />
         <key code="44"  output="/" />
 
         <!-- Pinky keys -->
@@ -1044,7 +1045,7 @@ def test_prog():
         <key code="45"  action="ab06_N" />
         <key code="46"  action="ab07_M" />
         <key code="43"  output="," />
-        <key code="47"  output="." />
+        <key code="47"  action="ab09_." />
         <key code="44"  output="/" />
 
         <!-- Pinky keys -->
@@ -1110,7 +1111,7 @@ def test_prog():
         <key code="45"  output="&#x0010;" />
         <key code="46"  action="ab07_0" />
         <key code="43"  output="," />
-        <key code="47"  output="." />
+        <key code="47"  action="ab09_." />
         <key code="44"  action="ab10_+" />
 
         <!-- Pinky keys -->
@@ -1572,6 +1573,10 @@ def test_prog():
         <action id="ab08_x003c">
           <when state="none"       output="&#x003c;" />
           <when state="tilde"      output="≲" />
+        </action>
+        <action id="ab09_.">
+          <when state="none"       output="." />
+          <when state="circumflex" output="·" />
         </action>
         <action id="ab09_x003e">
           <when state="none"       output="&#x003e;" />

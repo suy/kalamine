@@ -12,7 +12,9 @@
 # lacks ª and º, two characters that I personaly dislike and people don't use
 # that much in Spanish, but which I feel are ortographically correct and
 # necessary, and IMHO more important than a limited set of superscript numbers
-# (² and ³, but not ¹ or any other number).
+# (² and ³, but not ¹ or any other number). I've also found weird that Ĳ was
+# given such a prominent position, given that it is not something that Dutch
+# typists are used to anyway.
 #
 # Since Catalan and Spanish were a bit left out, I decided to reverse that, and
 # aim a bit more for "southern" European languages. That is, if I had to
@@ -21,6 +23,10 @@
 # everyone in Europe is not necessarily the best way, and sometimes a bit of
 # fragmentation is better than something suboptimal for everyone.
 #
+# I've leaned into using Kalamine's capabilities to, instead, make Windows
+# support as much as possible what Linux/XKB can support by using dead keys.
+# This allows typing a very wide range of characters still, even if those are
+# dependent now of more complex combinations.
 name        = "Diacra"
 name8       = "diacra"
 locale      = "en"
@@ -28,22 +34,22 @@ variant     = "standard"
 author      = "Alejandro Exojo"
 description = "Southern European letters and symbols on a US QWERTY layout"
 url         = "TODO"
-version     = "0.1"
+version     = "0.2"
 geometry    = "ISO"
 
 base = '''
 ┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┲━━━━━━━━━━┓
-│ ~   │ !   │ @   │ #   │ $   │ %   │ ^   │ &   │ *   │ (   │ )   │ _   │ +   ┃          ┃
-│ `   │ 1   │ 2   │ 3   │ 4   │ 5   │ 6   │ 7   │ 8   │ 9   │ 0   │ -   │ =   ┃ ⌫        ┃
+│ ~ ≈ │ !   │ @   │ #   │ $   │ %   │ ^   │ & ‚ │ *   │ (   │ )   │ _   │ +   ┃          ┃
+│ `   │ 1   │ 2   │ 3   │ 4   │ 5   │ 6   │ 7 „ │ 8   │ 9   │ 0   │ - − │ =   ┃ ⌫        ┃
 ┢━━━━━┷━━┱──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┺━━┳━━━━━━━┫
-┃        ┃ Q   │ W   │ E   │ R   │ T   │ Y   │ U   │ I   │ O   │ P   │ {   │ }   ┃       ┃
-┃ ↹      ┃     │     │     │     │     │     │     │     │     │     │ [   │ ]   ┃       ┃
+┃        ┃ Q   │ W   │ E   │ R   │ T Þ │ Y   │ U   │ I   │ O   │ P   │ {   │ }   ┃       ┃
+┃ ↹      ┃     │     │     │   ® │   þ │     │     │     │   º │   ¶ │ [   │ ]   ┃       ┃
 ┣━━━━━━━━┻┱────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┺┓  ⏎   ┃
-┃         ┃ A   │ S   │ D   │ F   │ G   │ H   │ J   │ K   │ L   │ :   │ "   │ |   ┃      ┃
-┃ ⇬       ┃     │     │     │     │     │     │     │     │     │ ;   │ '   │ \   ┃      ┃
+┃         ┃ A   │ S   │ D Ð │ F   │ G   │ H   │ J   │ K   │ L   │ :   │ "   │ |   ┃      ┃
+┃ ⇬       ┃   ª │   § │   ð │     │     │     │     │     │     │ ;   │ '   │ \   ┃      ┃
 ┣━━━━━━┳━━┹──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┲━━┷━━━━━┻━━━━━━┫
-┃      ┃ >   │ Z   │ X   │ C   │ V   │ B   │ N   │ M   │ <   │ >   │ ?   ┃               ┃
-┃ ⇧    ┃ <   │     │     │     │     │     │     │     │ ,   │ .   │ /   ┃ ⇧             ┃
+┃      ┃ > → │ Z   │ X   │ C   │ V   │ B   │ N   │ M   │ < ← │ > → │ ?   ┃               ┃
+┃ ⇧    ┃ < ← │     │     │   © │     │     │     │   ™ │ ,   │ . · │ /   ┃ ⇧             ┃
 ┣━━━━━━┻┳━━━━┷━━┳━━┷━━━━┱┴─────┴─────┴─────┴─────┴─────┴─┲━━━┷━━━┳━┷━━━━━╋━━━━━━━┳━━━━━━━┫
 ┃       ┃       ┃       ┃                                ┃       ┃       ┃       ┃       ┃
 ┃ Ctrl  ┃ super ┃ Alt   ┃ ␣                              ┃ AltGr ┃ super ┃ menu  ┃ Ctrl  ┃
@@ -52,16 +58,16 @@ base = '''
 
 altgr = '''
 ┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┲━━━━━━━━━━┓
-│  *~ │  *˙ │  *” │  *¯ │   ¥ │   £ │  *ˇ │   ‚ │  *µ │   ‘ │   ’ │   — │  *˚ ┃          ┃
-│  *` │   ¡ │   ª │   º │   ¢ │   € │  *^ │   „ │   ß │   “ │   ” │   – │   ° ┃ ⌫        ┃
+│  *~ │   † │   ‘ │   ’ │   ¥ │   £ │  *ˇ │   • │   ẞ │   ≤ │   ≥ │   — │   ≠ ┃          ┃
+│  *` │   ¡ │   “ │   ” │   ¢ │   € │  *^ │   … │   ß │   × │   ÷ │   – │   ± ┃ ⌫        ┃
 ┢━━━━━┷━━┱──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┺━━┳━━━━━━━┫
 ┃        ┃     │     │     │     │     │     │     │     │     │     │   ‹ │   › ┃       ┃
 ┃ ↹      ┃   å │   æ │   ë │   è │   ø │   ù │   ü │   ï │   ö │   ò │   « │   » ┃       ┃
 ┣━━━━━━━━┻┱────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┺┓  ⏎   ┃
-┃         ┃     │     │     │     │     │     │     │     │     │     │  *¨ │     ┃      ┃
-┃ ⇬       ┃   ä │   à │   é │   ê │   î │   û │   ú │   í │   ó │   ô │  *´ │     ┃      ┃
+┃         ┃     │     │     │     │     │     │     │     │     │     │  *¨ │  *˚ ┃      ┃
+┃ ⇬       ┃   ä │   à │   é │   ê │   î │   û │   ú │   í │   ó │   ô │  *´ │   ° ┃      ┃
 ┣━━━━━━┳━━┹──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┲━━┷━━━━━┻━━━━━━┫
-┃      ┃   ¬ │     │     │     │     │     │     │     │  *˛ │     │  */ ┃               ┃
+┃      ┃  *µ │     │     │     │     │     │     │     │  *˛ │     │   ‡ ┃               ┃
 ┃ ⇧    ┃  ** │   á │   â │   ç │   ã │   õ │   ñ │   ì │  *¸ │   œ │   ¿ ┃ ⇧             ┃
 ┣━━━━━━┻┳━━━━┷━━┳━━┷━━━━┱┴─────┴─────┴─────┴─────┴─────┴─┲━━━┷━━━┳━┷━━━━━╋━━━━━━━┳━━━━━━━┫
 ┃       ┃       ┃       ┃                                ┃       ┃       ┃       ┃       ┃

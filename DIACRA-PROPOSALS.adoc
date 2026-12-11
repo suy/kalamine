@@ -1,0 +1,287 @@
+= Diacra: five ways to spend the extra ISO key
+:toc:
+:toclevels: 2
+:imagesdir: docs/diacra-atlas
+:atlas: docs/diacra-atlas
+
+Diacra should let you write _«Què tal, col·lega?»_ and go straight back to writing code without switching keyboards. All five proposals already agree about the brackets, the guillemets, the inverted question mark and the accented vowels. What divides them is that little dot between the two l’s. Should it get a key of its own? Should you ask for a dot and tap period? Or is the existing accent sequence good enough, leaving a key free for something you use more?
+
+This is a guide to choosing a layout to prototype, not an installation guide. Start with the shared keyboard; then choose two designs to compare. The last two appendices distinguish the *proposed* assignments from what stock Linux Compose *already does*.
+
+== The keyboard we are not redesigning
+
+* *Keep US QWERTY.* Ordinary and shifted typing, including ASCII punctuation, stays as in `layouts/diacra.toml`. Space stays Space. The hardware is ISO: the extra key between left Shift and Z types `<` or, with Shift, `>`. When this guide says *ISO*, it means that key, not a modifier.
+* *Keep the AltGr-WEur letters under the same fingers.* They are the part worth keeping even if nothing else survives. The layouts do not compete for the A key: AltGr+A is always `ä`, Shift+AltGr+A always `Ä`.
+* *Optimize for actual writing, not a character count.* Catalan, Spanish and English come first; keep French, Portuguese, Italian, Galician and Occitan practical too. `·`, `ª` and `º` must exist, not necessarily on premium keys. Greek is for notation, not for writing Greek prose. Eth and thorn are welcome if they cost no Romance letter its place. Neither form of the IJ ligature gets a binding; Romanian coverage is not a requirement.
+* *The sequence is the contract.* If a proposal says “press these keys for `·`”, those same keys must work on Windows and Linux. We can change Kalamine to achieve that. The drawings alone do not establish parity.
+
+.The fixed letters: read each cell as physical key → AltGr output. Add Shift for the capital, including ß → ẞ.
+[cols="1,5",options="header"]
+|===
+|Physical row |Bindings, left to right
+|Number |8 → ß
+|Upper |Q → å · W → æ · E → ë · R → è · T → ø · Y → ù · U → ü · I → ï · O → ö · P → ò
+|Home |A → ä · S → à · D → é · F → ê · G → î · H → û · J → ú · K → í · L → ó · semicolon → ô
+|Lower |Z → á · X → â · C → ç · V → ã · B → õ · N → ñ · M → ì · period → œ
+|===
+
+.A few more decisions shared by all five
+[cols="1,2,3",options="header"]
+|===
+|Physical key |With AltGr |Why here? / what Shift adds
+|1 and slash |`¡` and `¿` |Use the same fingers as `!` and `?`.
+|Left and right brackets |`«` and `»` |Opening stays on the left. Add Shift for `‹` and `›`.
+|5 |`€` |Keep Diacra’s existing euro position.
+|Apostrophe |Dead acute |Shift selects diaeresis: tap that chord, release it, then type `y` for `ÿ` or uppercase `Y` for `Ÿ`.
+|Backtick |Dead grave |Shift selects tilde. Portuguese `ã` and `õ` also have direct keys.
+|Comma |Dead cedilla |Shift selects ogonek. Composing is optional for `ç`: AltGr+C is faster.
+|6 |Dead circumflex |The printed caret is a reminder. Follow it with period for the proposed common route to `·` (U+00B7, not `ŀ`, `˙` or `•`). Linux already has that rule; Windows needs it added.
+|===
+
+== One chord or two? How to read the atlas
+
+A *direct chord* types immediately: hold AltGr, tap 5, get `€`. A *dead key* waits for another key. For example, hold AltGr, tap apostrophe, *release both*, then tap `e`: the acute and the letter combine to give `é`. If you want another accented character, start again.
+
+*Symbols* is our name for a particular dead key, not a key printed on the keyboard. Kalamine calls it the *one dead key* (1dk). Instead of adding one accent to many letters, it looks up the next key in a small table chosen by the layout designer. For example, *in B*, to write `1.º`:
+
+. Type `1` and period normally.
+. Hold AltGr, tap ISO, then let go. Nothing is printed yet.
+. Tap plain `o`. This prints `º`. The next keystroke is ordinary again.
+
+That last tap matters: you do *not* hold AltGr on `o`. Nor is `º` the degree sign `°`. The tables below name the opening chord and show exactly what to type *after releasing it*. Uppercase letters and shifted punctuation on that second stroke use Shift in the ordinary way.
+
+[cols="1,2,2",options="header"]
+|===
+|Chart |Left side of a keycap |Right side of the same keycap
+|Main keyboard |Bottom: base. Top: Shift. |Bottom: AltGr. Top: Shift+AltGr. On Q the left is `q/Q`, the right is `å/Å`.
+|After a prefix |Bottom: plain second input. Top: shifted second input. |The result for that input, on the same line. A shaded key has no entry in the pictured set.
+|===
+
+The charts line up *1 → Q → A → Z*. ISO is gold, to the left of Z. On a main chart a word in rust names a prefix; `circ.` is circumflex, whereas `•` is a printable bullet. Space and non-typing keys are not drawn.
+
+== Choose by what you want ISO to do
+
+[cols="1,2,2,3",options="header"]
+|===
+|Design |AltGr+ISO |Shift+AltGr+ISO |The question to ask yourself
+|<<direct,A · Direct access>> |Middle dot |Greek |Would I rather see almost everything on one chart?
+|<<writer,B · Writer’s prefix>> |Symbols |Greek |Would I rather remember the *name or shape* of a rare sign than its number-row slot?
+|<<math,C · Math first>> |Greek |Symbols |Do I reach for `λ` more often than curly quotes?
+|<<facing,D · Facing page>> |Opening mark |Closing mark |When quoting, do I think “open/close” before I think “which kind of quote?”
+|<<raised,E · Raised and lowered>> |Raise next digit |Lower next digit |Do I type `CO₂` and `m²` often enough to give indices the easiest prefix?
+|===
+
+All five offer a *Greek prefix*: `p` gives `π`, `m` gives `μ`, `l` gives `λ`, uppercase `D` gives `Δ`, `w` gives `ω`, and `j` gives `θ`. Space gives `µ` (micro sign), not `μ` (Greek mu). Only the opening chord moves: Shift+AltGr+ISO in A/B, AltGr+ISO in C, Shift+AltGr+6 in D/E. Operators need not go through Greek.
+
+.The shared Greek second stroke, after releasing the opening chord
+image::Greek.svg[Greek letter inputs and outputs,link={atlas}/Greek.svg]
+
+[[direct]]
+== A · Direct access
+
+*Give ISO to the dot itself.* To write `l·l`, type `l`, press AltGr+ISO, type `l`. No prefix to learn or remember in the middle of a word. On the number row the raised digits `² ³` remind you where their shifted partners `ª º` live. Curly quotes stay on neighboring keys; en and em dash share minus. This is the closest to a single printable cheat sheet.
+
+.A: ISO prints the dot immediately; its shifted AltGr position opens Greek.
+image::A.svg[Direct-access keyboard,link={atlas}/A.svg]
+
+*Cost:* no general-purpose second keyboard for extra letters, arrows or legal marks. Leave `ð þ` out. If this is the only board on which typing the dot feels natural, that is a better argument for A than how many signs it has.
+
+[[writer]]
+== B · Writer’s prefix
+
+*Give ISO to the signs that need a home, not a dedicated key.* Keep double and single curly quotes on 2 and 3, dashes on minus, ellipsis on 7. Use a second stroke for ordinals, legal marks, eth and thorn. This is my first choice for daily writing: `« »`, `¿ ¡`, `€` and the WEur letters remain immediate; a rare sign need not displace any of them.
+
+.B: AltGr+ISO opens the writer’s collection; add Shift to open Greek instead.
+image::B.svg[Writer’s keyboard,link={atlas}/B.svg]
+
+.B’s second stroke: press AltGr+ISO, release both, then type the input to the left of an arrow.
+[cols="1,3",options="header"]
+|===
+|What you want |Second input → printed character
+|Catalan dot and ordinals |period → `·`; `a` → `ª`; `o` → `º`
+|Eth and thorn |`d` → `ð`; `D` → `Ð`; `t` → `þ`; `T` → `Þ`
+|Commerce and editorial marks |`c` → `©`; `r` → `®`; `m` → `™`; `s` → `§`; `p` → `¶`
+|Low quotation marks |`7` → `„`; `&` (Shift+7) → `‚`
+|Arrows and math |`<` → `←`; `>` → `→`; `~` → `≈`; hyphen → `−`
+|===
+
+.The same table laid out under your fingers
+image::B-symbols.svg[B after its Symbols prefix,link={atlas}/B-symbols.svg]
+
+*Cost:* the dot takes two strokes. If that is the only irritation, move `·` to Shift+AltGr+1 in place of `†` before abandoning B. If Greek is the irritation, swap the two ISO chords before moving the operators.
+
+[[math]]
+== C · Math first
+
+*Give the easier ISO chord to Greek; keep operators direct.* For `π ≈ 3`, press AltGr+ISO, release, tap `p`, type Space, press AltGr+equals, then type Space and `3`. `× ÷` share backslash, `≤ ≥` are neighbors, and `−` on AltGr+minus is a true mathematical minus, never a replacement for the ASCII programming hyphen.
+
+.C: operators on the right, Greek on ISO
+image::C.svg[Math-first keyboard,link={atlas}/C.svg]
+
+.C’s second stroke: press *Shift+AltGr+ISO*, release all three keys, then type the indicated input.
+[cols="1,3",options="header"]
+|===
+|What you want |Second input → printed character
+|Curly quotes |`[` → `“`; `]` → `”`; left brace → `‘`; right brace → `’`
+|Dashes and ellipsis |hyphen → `–`; underscore → `—`; period → `…`
+|Eth and thorn |`d` → `ð`; `D` → `Ð`; `t` → `þ`; `T` → `Þ`
+|Other marks |`0` → `°`; `s` → `§`; `b` → `•`
+|===
+
+.C after its Symbols prefix: the period key now gives an ellipsis, not B’s Catalan dot.
+image::C-symbols.svg[C after its Symbols prefix,link={atlas}/C-symbols.svg]
+
+*Cost:* English quotation marks and long dashes take a sequence. To type `l·l`, use the *circumflex* prefix followed by period for `·`, not the Symbols prefix.
+
+[[facing]]
+== D · The facing page
+
+*Choose the side of a quotation, then its shape.* For `“`, use AltGr+ISO, release, tap `2`. For `”`, use Shift+AltGr+ISO, release, tap *the same* `2`. The second stroke stays put across the opening/closing distinction. Keep direct guillemets anyway: Spanish dialogue need not pay for this experiment. And use AltGr+backslash for a direct Catalan dot.
+
+.D: ISO selects the side; Greek moves to Shift+AltGr+6.
+image::D.svg[Facing-page keyboard,link={atlas}/D.svg]
+
+[cols="2,2,2",options="header"]
+|===
+|Second input (after release) |Opened with AltGr+ISO |Opened with Shift+AltGr+ISO
+|Apostrophe (single) |`‘` |`’`
+|2 (double) |`“` |`”`
+|Comma (low double) |`„` |`“`
+|Left bracket (angled) |`«` |`»`
+|Less-than (narrow angled) |`‹` |`›`
+|Question or exclamation mark |`¿` or `¡` |`?` or `!`
+|`a` or `o` (suffixes) |No assignment |`ª` or `º`
+|===
+
+.After AltGr+ISO: opening marks
+image::D-open.svg[D opening marks,link={atlas}/D-open.svg]
+
+.After Shift+AltGr+ISO: closing marks and suffixes
+image::D-close.svg[D closing marks and suffixes,link={atlas}/D-close.svg]
+
+*Cost:* more strokes than B for curly quotes; no eth or thorn. D is also the only design that calls for *two independent custom prefixes*. Its implementation is a bigger experiment than its typing rule.
+
+[[raised]]
+== E · Raised and lowered
+
+*Give the ISO key a vertical axis.* AltGr+ISO selects circumflex: its shape points up. Shift+AltGr+ISO selects caron: it points down. After either chord, release the modifiers and type one digit. Re-arm for each further digit; this is not a sticky math mode. Keep AltGr+6 as a second way to reach circumflex for people who think of the printed caret.
+
+.E: indices on ISO; integral, sum, root and infinity directly available
+image::E.svg[Raised-and-lowered keyboard,link={atlas}/E.svg]
+
+[cols="1,4",options="header"]
+|===
+|To write |What to press
+|`m²` |Type `m`, tap AltGr+ISO, release, tap `2`.
+|`CO₂` |Type `CO`, tap Shift+AltGr+ISO, release, tap `2`.
+|`l·l` |Type `l`, tap AltGr+ISO, release, tap period, then `l`.
+|`2.ª`, `1.º` |Type the numeral and period normally; use Shift+AltGr+2 for `ª` or Shift+AltGr+3 for `º`.
+|`Δ` |Tap Shift+AltGr+6, release, then type uppercase `D`.
+|===
+
+.After AltGr+ISO: raised digits and operators (plus the proposed period route)
+image::E-raised.svg[E superscripts,link={atlas}/E-raised.svg]
+
+.After Shift+AltGr+ISO: the same inputs, lowered
+image::E-lowered.svg[E subscripts,link={atlas}/E-lowered.svg]
+
+*Cost:* unlike C, E gives the easiest prefix to indices rather than Greek. Guillemets stay direct, but English curly quotes, en/em dashes and `ð þ` have no assigned route. For prose with occasional chemistry, borrow the ISO pair rather than the whole number row.
+
+== Choosing what to build
+
+Start with *B versus the design that challenges it on something you actually type*. For B versus A, type `l·l` and `1.º`. For B versus D, try `«Em va dir “sí”»`: is an adjacent pair of keys easier than remembering “open/close, then shape”? For C versus E, try `Δx₁ ≈ 2πr`. Notice whether you reach for indices or Greek first. The number of available symbols won’t settle that question.
+
+Then check ordinary writing, not just the novelty keys: _¡Qué vergüenza!_, _São João põe açúcar_, _l'œuvre d'Anaïs_, _più caffè_, _unha mañá_, _l'occitan e lo francés_. Include `Ç Œ Ÿ`. Record the awkward reach, the mistaken output and the sequence you *expected*; those observations are grounds for changing a placement.
+
+.What must be true before calling a proposal cross-platform
+[cols="1,3",options="header"]
+|===
+|Area |Implementation and check
+|Direct output |Check both cases and exact Unicode, including `ß/ẞ`, `·` versus `˙`, and `µ` versus `μ`.
+|B/C Symbols |Use a Windows dead-key table and a latched XKB level. Specify the plain and shifted second stroke; test that ISO activates it and the latch releases after one key, especially with C’s shifted trigger.
+|D Open/Close |Use distinct Windows dead-key identities and separate Linux latched levels or groups. Check shifted inputs such as `<` after *each* prefix.
+|Stock accents |Add circumflex + period to the Windows table. For B, align ring + Space with Linux `°` rather than the present `˚`; recheck Windows dead-key ID uniqueness. B also has direct degree. Digits and the five raised/lowered operators are already in both source tables.
+|Release check |Make a sequence → Unicode fixture. Compare actual Windows tables with a compiled XKB keymap and the intended Compose locale. Check whole enabled tables, Space, repeat, case and unmapped continuations, not just the examples. Smoke-test on both installed desktops. Do not require a private `.XCompose`; if stock behavior varies, narrow the guarantee or control the sequence on both platforms.
+|===
+
+No installation or runtime parity is claimed for these proposals.
+
+[appendix]
+== Placement reference: the five boards side by side
+
+Use this table when deciding *what a change would displace*. Each cell lists *AltGr first, Shift+AltGr second*. Words are prefixes; punctuation and letters are literal outputs. Together with the shared bindings above this specifies the main charts; no unused position silently inherits another AltGr binding.
+
+[cols="1,1,1,1,1,1",options="header"]
+|===
+|Key |A · Direct |B · Writer |C · Math |D · Facing |E · Indices
+|ISO |· / Greek |Symbols / Greek |Greek / Symbols |Open / Close |circumflex / caron
+|1 |¡ / ¹ |¡ / † |¡ / ≠ |¡ / † |¡ / ∫
+|2 |² / ª |“ / ‘ |² / ª |¢ / © |× / ª
+|3 |³ / º |” / ’ |³ / º |£ / ¥ |÷ / º
+|4 |¢ / ¥ |¢ / ¥ |¥ / ¢ |× / ÷ |¢ / ¥
+|5 |€ / £ |€ / £ |€ / £ |€ / ™ |€ / £
+|6 |circumflex / caron |circumflex / caron |circumflex / √ |circumflex / Greek |circumflex / Greek
+|7 |„ / ‚ |… / • |∑ / ∏ |… / • |√ / ∞
+|8 |ß / ẞ |ß / ẞ |ß / ẞ |ß / ẞ |ß / ẞ
+|9 |“ / ‘ |× / ≤ |≤ / ← |← / ≤ |≤ / ←
+|0 |” / ’ |÷ / ≥ |≥ / → |→ / ≥ |≥ / →
+|Minus |– / — |– / — |− / ± |– / — |− / ±
+|Equals |° / ± |± / ≠ |≈ / ≡ |° / ± |≠ / ≈
+|Backslash |× / ÷ |° / ring |× / ÷ |· / ≠ |° / …
+|Slash |¿ / … |¿ / ‡ |¿ / ∞ |¿ / ‡ |¿ / ∑
+|===
+
+[appendix]
+== Evidence: the Linux Compose keyboard
+
+XKB supplies a _keysym_ such as `dead_caron`. The locale’s _Compose table_ supplies the output for that symbol followed by another. These charts are the explicit two-key rules on this machine for plain and Shift US inputs. Blank means *no explicit rule here*, not “the application swallows the key”. Locale, input method, toolkit fallback and user overrides can differ. The custom Symbols, Open and Close tables are not stock Compose rules.
+
+=== The two accents that double as number layers
+
+[cols="1,3,2,1,1",options="header"]
+|===
+|Prefix |Then digits 0–9 |Then plus, minus, equals, left/right parenthesis |Then period |Then c or s
+|Circumflex |⁰ ¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ |⁺ ⁻ ⁼ ⁽ ⁾ |· |ĉ or ŝ
+|Caron |₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉ |₊ ₋ ₌ ₍ ₎ |No rule |č or š
+|===
+
+.Circumflex: AltGr+6 everywhere, also AltGr+ISO in E. Period gives the Catalan dot.
+image::linux-circumflex.svg[Stock circumflex keyboard,link={atlas}/linux-circumflex.svg]
+
+.Caron: Shift+AltGr+6 in A/B or Shift+AltGr+ISO in E. The digits are subscripts, not superscripts.
+image::linux-caron.svg[Stock caron keyboard,link={atlas}/linux-caron.svg]
+
+=== Space is not always the same as pressing the dead key twice
+
+Select a name for the full input chart. Compare acute + Space (a useful ASCII apostrophe) with acute pressed twice (the accent itself). Compare ring + Space (`°`, degree) with the Spanish ordinal (`º`, a different character).
+
+[cols="1,3,2,1,1",options="header"]
+|===
+|Linux chart |Activate with |Example |Then Space |Repeat prefix
+|link:{atlas}/linux-acute.svg[Acute] |All: AltGr+apostrophe |e → é |' |´
+|link:{atlas}/linux-grave.svg[Grave] |All: AltGr+backtick |e → è |backtick |backtick
+|link:{atlas}/linux-diaeresis.svg[Diaeresis] |All: Shift+AltGr+apostrophe |y → ÿ |" |¨
+|link:{atlas}/linux-tilde.svg[Tilde] |All: Shift+AltGr+backtick |less, equal, greater → ≲ ≃ ≳ |~ |~
+|link:{atlas}/linux-cedilla.svg[Cedilla] |All: AltGr+comma |c → ç; s → ş |¸ |¸
+|link:{atlas}/linux-ogonek.svg[Ogonek] |All: Shift+AltGr+comma |a → ą; e → ę |˛ |˛
+|link:{atlas}/linux-abovering.svg[Ring above] |B: Shift+AltGr+backslash |a → å |° |°
+|link:{atlas}/linux-greek.svg[Greek] |A/B: Shift+AltGr+ISO; C: AltGr+ISO; D/E: Shift+AltGr+6 |m → μ; p → π |µ |µ
+|===
+
+=== When the second key already carries an accent
+
+Compose matches the *symbol*, not the physical position. The WEur block therefore gives useful routes beyond the plain/Shift chart:
+
+[cols="1,2,1",options="header"]
+|===
+|First choose |After release, type |Linux result
+|Acute |AltGr+W (`æ`) |ǽ
+|Acute |AltGr+T (`ø`) |ǿ
+|Acute |AltGr+C (`ç`) |ḉ
+|Caron |AltGr+U (`ü`) |ǚ
+|Grave |AltGr+U (`ü`) |ǜ
+|===
+
+Caron followed by the *letter* `ü` is a two-symbol rule. Caron followed by *dead diaeresis*, then ordinary `u`, is a separate three-symbol rule that also gives `ǚ`. Neither changes caron + plain `u`, which gives `ǔ`. The core Romance repertoire does not depend on learning stacks like these.
+
+The reproducible source for this appendix is `/usr/share/X11/locale/en_US.UTF-8/Compose`, SHA-256 `a3077ce7fdae43776b9a485d8a9689c0bfeb0cd17348a87b7a06818e59554ea1`. Run `python3 docs/diacra-atlas/linux_compose.py` to redraw the ten Linux charts. The earlier link:DIACRA-PROPOSALS.md[Markdown atlas] remains available for comparison.

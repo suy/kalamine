@@ -242,7 +242,7 @@ SendKey(base, deadkeymap) {
  SC33::SendKey("U+002c", {}) ; ,
 +SC33::SendKey("U+003c", {"*~": "U+2272"}) ; <
 
- SC34::SendKey("U+002e", {"**": "U+2026"}) ; .
+ SC34::SendKey("U+002e", {"**": "U+2026", "*^": "U+00b7"}) ; .
 +SC34::SendKey("U+003e", {"*~": "U+2273"}) ; >
 
  SC35::SendKey("U+002f", {}) ; /

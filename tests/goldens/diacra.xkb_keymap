@@ -8,7 +8,7 @@
 // File          : diacra.xkb_keymap
 // Project page  : TODO
 // Author        : Alejandro Exojo
-// Version       : 0.1.0
+// Version       : 0.2.0
 // License       : WTFPL - Do What The Fuck You Want Public License
 //
 // Southern European letters and symbols on a US QWERTY layout
@@ -21,17 +21,17 @@ xkb_keymap {
 
   // Base layer + dead key
   // ┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┲━━━━━━━━━━┓
-  // │ ~   │ !   │ @   │ #   │ $   │ %   │ ^   │ &   │ *   │ (   │ )   │ _   │ +   ┃          ┃
-  // │ `   │ 1   │ 2   │ 3   │ 4   │ 5   │ 6   │ 7   │ 8   │ 9   │ 0   │ -   │ =   ┃ ⌫        ┃
+  // │ ~ ≈ │ !   │ @   │ #   │ $   │ %   │ ^   │ & ‚ │ *   │ (   │ )   │ _   │ +   ┃          ┃
+  // │ `   │ 1   │ 2   │ 3   │ 4   │ 5   │ 6   │ 7 „ │ 8   │ 9   │ 0   │ - − │ =   ┃ ⌫        ┃
   // ┢━━━━━┷━━┱──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┺━━┳━━━━━━━┫
   // ┃        ┃ Q   │ W   │ E   │ R   │ T   │ Y   │ U   │ I   │ O   │ P   │ {   │ }   ┃       ┃
-  // ┃ ↹      ┃     │     │     │     │     │     │     │     │     │     │ [   │ ]   ┃       ┃
+  // ┃ ↹      ┃     │     │     │   ® │   þ │     │     │     │   º │   ¶ │ [   │ ]   ┃       ┃
   // ┣━━━━━━━━┻┱────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┺┓  ⏎   ┃
   // ┃         ┃ A   │ S   │ D   │ F   │ G   │ H   │ J   │ K   │ L   │ :   │ "   │ |   ┃      ┃
-  // ┃ ⇬       ┃     │     │     │     │     │     │     │     │     │ ;   │ '   │ \   ┃      ┃
+  // ┃ ⇬       ┃   ª │   § │   ð │     │     │     │     │     │     │ ;   │ '   │ \   ┃      ┃
   // ┣━━━━━━┳━━┹──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┲━━┷━━━━━┻━━━━━━┫
-  // ┃      ┃ >   │ Z   │ X   │ C   │ V   │ B   │ N   │ M   │ <   │ >   │ ?   ┃               ┃
-  // ┃ ⇧    ┃ <   │     │     │     │     │     │     │     │ ,   │ .   │ /   ┃ ⇧             ┃
+  // ┃      ┃ > → │ Z   │ X   │ C   │ V   │ B   │ N   │ M   │ < ← │ > → │ ?   ┃               ┃
+  // ┃ ⇧    ┃ < ← │     │     │   © │     │     │     │   ™ │ ,   │ . · │ /   ┃ ⇧             ┃
   // ┣━━━━━━┻┳━━━━┷━━┳━━┷━━━━┱┴─────┴─────┴─────┴─────┴─────┴─┲━━━┷━━━┳━┷━━━━━╋━━━━━━━┳━━━━━━━┫
   // ┃       ┃       ┃       ┃                                ┃       ┃       ┃       ┃       ┃
   // ┃ Ctrl  ┃ super ┃ Alt   ┃ ␣                              ┃ AltGr ┃ super ┃ menu  ┃ Ctrl  ┃
@@ -39,16 +39,16 @@ xkb_keymap {
 
   // AltGr layer
   // ┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┲━━━━━━━━━━┓
-  // │  *~ │  *˙ │  *” │  *¯ │   ¥ │   £ │  *ˇ │   ‚ │  *µ │   ‘ │   ’ │   — │  *˚ ┃          ┃
-  // │  *` │   ¡ │   ª │   º │   ¢ │   € │  *^ │   „ │   ß │   “ │   ” │   – │   ° ┃ ⌫        ┃
+  // │  *~ │   † │   ‘ │   ’ │   ¥ │   £ │  *ˇ │   • │     │   ≤ │   ≥ │   — │   ≠ ┃          ┃
+  // │  *` │   ¡ │   “ │   ” │   ¢ │   € │  *^ │   … │   ß │   × │   ÷ │   – │   ± ┃ ⌫        ┃
   // ┢━━━━━┷━━┱──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┺━━┳━━━━━━━┫
   // ┃        ┃     │     │     │     │     │     │     │     │     │     │   ‹ │   › ┃       ┃
   // ┃ ↹      ┃   å │   æ │   ë │   è │   ø │   ù │   ü │   ï │   ö │   ò │   « │   » ┃       ┃
   // ┣━━━━━━━━┻┱────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┺┓  ⏎   ┃
-  // ┃         ┃     │     │     │     │     │     │     │     │     │     │  *¨ │     ┃      ┃
-  // ┃ ⇬       ┃   ä │   à │   é │   ê │   î │   û │   ú │   í │   ó │   ô │  *´ │     ┃      ┃
+  // ┃         ┃     │     │     │     │     │     │     │     │     │     │  *¨ │  *˚ ┃      ┃
+  // ┃ ⇬       ┃   ä │   à │   é │   ê │   î │   û │   ú │   í │   ó │   ô │  *´ │   ° ┃      ┃
   // ┣━━━━━━┳━━┹──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┲━━┷━━━━━┻━━━━━━┫
-  // ┃      ┃   ¬ │     │     │     │     │     │     │     │  *˛ │     │  */ ┃               ┃
+  // ┃      ┃  *µ │     │     │     │     │     │     │     │  *˛ │     │   ‡ ┃               ┃
   // ┃ ⇧    ┃  ** │   á │   â │   ç │   ã │   õ │   ñ │   ì │  *¸ │   œ │   ¿ ┃ ⇧             ┃
   // ┣━━━━━━┻┳━━━━┷━━┳━━┷━━━━┱┴─────┴─────┴─────┴─────┴─────┴─┲━━━┷━━━┳━┷━━━━━╋━━━━━━━┳━━━━━━━┫
   // ┃       ┃       ┃       ┃                                ┃       ┃       ┃       ┃       ┃
@@ -75,33 +75,33 @@ xkb_keymap {
     key.type[group2] = "TWO_LEVEL";
 
     // Digits
-    key <AE01> {[ 1               , exclam          , VoidSymbol      , VoidSymbol      ],[ exclamdown      , dead_abovedot   ]}; // 1 !     ¡ ˙
-    key <AE02> {[ 2               , at              , VoidSymbol      , VoidSymbol      ],[ ordfeminine     , dead_doubleacute]}; // 2 @     ª ˝
-    key <AE03> {[ 3               , numbersign      , VoidSymbol      , VoidSymbol      ],[ masculine       , dead_macron     ]}; // 3 #     º ˉ
+    key <AE01> {[ 1               , exclam          , VoidSymbol      , VoidSymbol      ],[ exclamdown      , dagger          ]}; // 1 !     ¡ †
+    key <AE02> {[ 2               , at              , VoidSymbol      , VoidSymbol      ],[ U201C           , U2018           ]}; // 2 @     “ ‘
+    key <AE03> {[ 3               , numbersign      , VoidSymbol      , VoidSymbol      ],[ U201D           , U2019           ]}; // 3 #     ” ’
     key <AE04> {[ 4               , dollar          , VoidSymbol      , VoidSymbol      ],[ cent            , yen             ]}; // 4 $     ¢ ¥
     key <AE05> {[ 5               , percent         , VoidSymbol      , VoidSymbol      ],[ EuroSign        , sterling        ]}; // 5 %     € £
     key <AE06> {[ 6               , asciicircum     , VoidSymbol      , VoidSymbol      ],[ dead_circumflex , dead_caron      ]}; // 6 ^     ^ ˇ
-    key <AE07> {[ 7               , ampersand       , VoidSymbol      , VoidSymbol      ],[ U201E           , U201A           ]}; // 7 &     „ ‚
-    key <AE08> {[ 8               , asterisk        , VoidSymbol      , VoidSymbol      ],[ ssharp          , dead_greek      ]}; // 8 *     ß µ
-    key <AE09> {[ 9               , parenleft       , VoidSymbol      , VoidSymbol      ],[ U201C           , U2018           ]}; // 9 (     “ ‘
-    key <AE10> {[ 0               , parenright      , VoidSymbol      , VoidSymbol      ],[ U201D           , U2019           ]}; // 0 )     ” ’
+    key <AE07> {[ 7               , ampersand       , U201E           , U201A           ],[ ellipsis        , U2022           ]}; // 7 & „ ‚ … •
+    key <AE08> {[ 8               , asterisk        , VoidSymbol      , VoidSymbol      ],[ ssharp          , U1E9E           ]}; // 8 *     ß ẞ
+    key <AE09> {[ 9               , parenleft       , VoidSymbol      , VoidSymbol      ],[ multiply        , lessthanequal   ]}; // 9 (     × ≤
+    key <AE10> {[ 0               , parenright      , VoidSymbol      , VoidSymbol      ],[ division        , greaterthanequal]}; // 0 )     ÷ ≥
 
     // Letters, first row
     key <AD01> {[ q               , Q               , VoidSymbol      , VoidSymbol      ],[ aring           , Aring           ]}; // q Q     å Å
     key <AD02> {[ w               , W               , VoidSymbol      , VoidSymbol      ],[ ae              , AE              ]}; // w W     æ Æ
     key <AD03> {[ e               , E               , VoidSymbol      , VoidSymbol      ],[ ediaeresis      , Ediaeresis      ]}; // e E     ë Ë
-    key <AD04> {[ r               , R               , VoidSymbol      , VoidSymbol      ],[ egrave          , Egrave          ]}; // r R     è È
-    key <AD05> {[ t               , T               , VoidSymbol      , VoidSymbol      ],[ ooblique        , Ooblique        ]}; // t T     ø Ø
+    key <AD04> {[ r               , R               , registered      , VoidSymbol      ],[ egrave          , Egrave          ]}; // r R ®   è È
+    key <AD05> {[ t               , T               , thorn           , Thorn           ],[ ooblique        , Ooblique        ]}; // t T þ Þ ø Ø
     key <AD06> {[ y               , Y               , VoidSymbol      , VoidSymbol      ],[ ugrave          , Ugrave          ]}; // y Y     ù Ù
     key <AD07> {[ u               , U               , VoidSymbol      , VoidSymbol      ],[ udiaeresis      , Udiaeresis      ]}; // u U     ü Ü
     key <AD08> {[ i               , I               , VoidSymbol      , VoidSymbol      ],[ idiaeresis      , Idiaeresis      ]}; // i I     ï Ï
-    key <AD09> {[ o               , O               , VoidSymbol      , VoidSymbol      ],[ odiaeresis      , Odiaeresis      ]}; // o O     ö Ö
-    key <AD10> {[ p               , P               , VoidSymbol      , VoidSymbol      ],[ ograve          , Ograve          ]}; // p P     ò Ò
+    key <AD09> {[ o               , O               , masculine       , VoidSymbol      ],[ odiaeresis      , Odiaeresis      ]}; // o O º   ö Ö
+    key <AD10> {[ p               , P               , paragraph       , VoidSymbol      ],[ ograve          , Ograve          ]}; // p P ¶   ò Ò
 
     // Letters, second row
-    key <AC01> {[ a               , A               , VoidSymbol      , VoidSymbol      ],[ adiaeresis      , Adiaeresis      ]}; // a A     ä Ä
-    key <AC02> {[ s               , S               , VoidSymbol      , VoidSymbol      ],[ agrave          , Agrave          ]}; // s S     à À
-    key <AC03> {[ d               , D               , VoidSymbol      , VoidSymbol      ],[ eacute          , Eacute          ]}; // d D     é É
+    key <AC01> {[ a               , A               , ordfeminine     , VoidSymbol      ],[ adiaeresis      , Adiaeresis      ]}; // a A ª   ä Ä
+    key <AC02> {[ s               , S               , section         , VoidSymbol      ],[ agrave          , Agrave          ]}; // s S §   à À
+    key <AC03> {[ d               , D               , eth             , Eth             ],[ eacute          , Eacute          ]}; // d D ð Ð é É
     key <AC04> {[ f               , F               , VoidSymbol      , VoidSymbol      ],[ ecircumflex     , Ecircumflex     ]}; // f F     ê Ê
     key <AC05> {[ g               , G               , VoidSymbol      , VoidSymbol      ],[ icircumflex     , Icircumflex     ]}; // g G     î Î
     key <AC06> {[ h               , H               , VoidSymbol      , VoidSymbol      ],[ ucircumflex     , Ucircumflex     ]}; // h H     û Û
@@ -113,26 +113,26 @@ xkb_keymap {
     // Letters, third row
     key <AB01> {[ z               , Z               , VoidSymbol      , VoidSymbol      ],[ aacute          , Aacute          ]}; // z Z     á Á
     key <AB02> {[ x               , X               , VoidSymbol      , VoidSymbol      ],[ acircumflex     , Acircumflex     ]}; // x X     â Â
-    key <AB03> {[ c               , C               , VoidSymbol      , VoidSymbol      ],[ ccedilla        , Ccedilla        ]}; // c C     ç Ç
+    key <AB03> {[ c               , C               , copyright       , VoidSymbol      ],[ ccedilla        , Ccedilla        ]}; // c C ©   ç Ç
     key <AB04> {[ v               , V               , VoidSymbol      , VoidSymbol      ],[ atilde          , Atilde          ]}; // v V     ã Ã
     key <AB05> {[ b               , B               , VoidSymbol      , VoidSymbol      ],[ otilde          , Otilde          ]}; // b B     õ Õ
     key <AB06> {[ n               , N               , VoidSymbol      , VoidSymbol      ],[ ntilde          , Ntilde          ]}; // n N     ñ Ñ
-    key <AB07> {[ m               , M               , VoidSymbol      , VoidSymbol      ],[ igrave          , Igrave          ]}; // m M     ì Ì
-    key <AB08> {[ comma           , less            , VoidSymbol      , VoidSymbol      ],[ dead_cedilla    , dead_ogonek     ]}; // , <     ¸ ˛
-    key <AB09> {[ period          , greater         , VoidSymbol      , VoidSymbol      ],[ oe              , OE              ]}; // . >     œ Œ
-    key <AB10> {[ slash           , question        , VoidSymbol      , VoidSymbol      ],[ questiondown    , dead_stroke     ]}; // / ?     ¿ /
+    key <AB07> {[ m               , M               , trademark       , VoidSymbol      ],[ igrave          , Igrave          ]}; // m M ™   ì Ì
+    key <AB08> {[ comma           , less            , VoidSymbol      , leftarrow       ],[ dead_cedilla    , dead_ogonek     ]}; // , <   ← ¸ ˛
+    key <AB09> {[ period          , greater         , periodcentered  , rightarrow      ],[ oe              , OE              ]}; // . > · → œ Œ
+    key <AB10> {[ slash           , question        , VoidSymbol      , VoidSymbol      ],[ questiondown    , doubledagger    ]}; // / ?     ¿ ‡
 
     // Pinky keys
-    key <AE11> {[ minus           , underscore      , VoidSymbol      , VoidSymbol      ],[ endash          , emdash          ]}; // - _     – —
-    key <AE12> {[ equal           , plus            , VoidSymbol      , VoidSymbol      ],[ degree          , dead_abovering  ]}; // = +     ° ˚
+    key <AE11> {[ minus           , underscore      , U2212           , VoidSymbol      ],[ endash          , emdash          ]}; // - _ −   – —
+    key <AE12> {[ equal           , plus            , VoidSymbol      , VoidSymbol      ],[ plusminus       , notequal        ]}; // = +     ± ≠
     key <AE13> {[ VoidSymbol      , VoidSymbol      , VoidSymbol      , VoidSymbol      ],[ VoidSymbol      , VoidSymbol      ]}; //
     key <AD11> {[ bracketleft     , braceleft       , VoidSymbol      , VoidSymbol      ],[ guillemotleft   , U2039           ]}; // [ {     « ‹
     key <AD12> {[ bracketright    , braceright      , VoidSymbol      , VoidSymbol      ],[ guillemotright  , U203A           ]}; // ] }     » ›
     key <AC11> {[ apostrophe      , quotedbl        , VoidSymbol      , VoidSymbol      ],[ dead_acute      , dead_diaeresis  ]}; // ' "     ´ ¨
     key <AB11> {[ VoidSymbol      , VoidSymbol      , VoidSymbol      , VoidSymbol      ],[ VoidSymbol      , VoidSymbol      ]}; //
-    key <TLDE> {[ grave           , asciitilde      , VoidSymbol      , VoidSymbol      ],[ dead_grave      , dead_tilde      ]}; // ` ~     ` ~
-    key <BKSL> {[ backslash       , bar             , VoidSymbol      , VoidSymbol      ],[ VoidSymbol      , VoidSymbol      ]}; // \ |
-    key <LSGT> {[ less            , greater         , VoidSymbol      , VoidSymbol      ],[ ISO_Level3_Latch, notsign         ]}; // < >     * ¬
+    key <TLDE> {[ grave           , asciitilde      , VoidSymbol      , U2248           ],[ dead_grave      , dead_tilde      ]}; // ` ~   ≈ ` ~
+    key <BKSL> {[ backslash       , bar             , VoidSymbol      , VoidSymbol      ],[ degree          , dead_abovering  ]}; // \ |     ° °
+    key <LSGT> {[ less            , greater         , leftarrow       , rightarrow      ],[ ISO_Level3_Latch, dead_greek      ]}; // < > ← → * µ
 
     // Space bar
     key <SPCE> {[ space           , space           , asterisk        , asterisk        ],[ space           , space           ]}; //     * *

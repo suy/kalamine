@@ -991,6 +991,7 @@
     <action id="ab09_.">
       <when state="none"       output="." />
       <when state="1dk"        output="…" />
+      <when state="circumflex" output="·" />
     </action>
     <action id="ab09_x003e">
       <when state="none"       output="&#x003e;" />

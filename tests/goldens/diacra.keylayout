@@ -5,7 +5,7 @@
   File          : diacra.keylayout
   Project page  : TODO
   Author        : Alejandro Exojo
-  Version       : 0.1.0
+  Version       : 0.2.0
   License       : WTFPL - Do What The Fuck You Want Public License
   Reference     : https://developer.apple.com/library/archive/technotes/tn2056/_index.html
 
@@ -31,16 +31,16 @@
 
   Base+Option layers
   ┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┲━━━━━━━━━━┓
-  │ ~*~ │ !*˙ │ @*” │ #*¯ │ $ ¥ │ % £ │ ^*ˇ │ & ‚ │ **µ │ ( ‘ │ ) ’ │ _ — │ +*˚ ┃          ┃
-  │ `*` │ 1 ¡ │ 2 ª │ 3 º │ 4 ¢ │ 5 € │ 6*^ │ 7 „ │ 8 ß │ 9 “ │ 0 ” │ - – │ = ° ┃ ⌫        ┃
+  │ ~*~ │ ! † │ @ ‘ │ # ’ │ $ ¥ │ % £ │ ^*ˇ │ & • │ *   │ ( ≤ │ ) ≥ │ _ — │ + ≠ ┃          ┃
+  │ `*` │ 1 ¡ │ 2 “ │ 3 ” │ 4 ¢ │ 5 € │ 6*^ │ 7 … │ 8 ß │ 9 × │ 0 ÷ │ - – │ = ± ┃ ⌫        ┃
   ┢━━━━━┷━━┱──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┺━━┳━━━━━━━┫
   ┃        ┃ Q   │ W   │ E   │ R   │ T   │ Y   │ U   │ I   │ O   │ P   │ { ‹ │ } › ┃       ┃
   ┃ ↹      ┃   å │   æ │   ë │   è │   ø │   ù │   ü │   ï │   ö │   ò │ [ « │ ] » ┃       ┃
   ┣━━━━━━━━┻┱────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┺┓  ⏎   ┃
-  ┃         ┃ A   │ S   │ D   │ F   │ G   │ H   │ J   │ K   │ L   │ :   │ "*¨ │ |   ┃      ┃
-  ┃ ⇬       ┃   ä │   à │   é │   ê │   î │   û │   ú │   í │   ó │ ; ô │ '*´ │ \   ┃      ┃
+  ┃         ┃ A   │ S   │ D   │ F   │ G   │ H   │ J   │ K   │ L   │ :   │ "*¨ │ |*˚ ┃      ┃
+  ┃ ⇬       ┃   ä │   à │   é │   ê │   î │   û │   ú │   í │   ó │ ; ô │ '*´ │ \ ° ┃      ┃
   ┣━━━━━━┳━━┹──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┲━━┷━━━━━┻━━━━━━┫
-  ┃      ┃ > ¬ │ Z   │ X   │ C   │ V   │ B   │ N   │ M   │ <*˛ │ >   │ ?*/ ┃               ┃
+  ┃      ┃ >*µ │ Z   │ X   │ C   │ V   │ B   │ N   │ M   │ <*˛ │ >   │ ? ‡ ┃               ┃
   ┃ ⇧    ┃ <** │   á │   â │   ç │   ã │   õ │   ñ │   ì │ ,*¸ │ . œ │ / ¿ ┃ ⇧             ┃
   ┣━━━━━━┻┳━━━━┷━━┳━━┷━━━━┱┴─────┴─────┴─────┴─────┴─────┴─┲━━━┷━━━┳━┷━━━━━╋━━━━━━━┳━━━━━━━┫
   ┃       ┃       ┃       ┃                                ┃       ┃       ┃       ┃       ┃
@@ -117,7 +117,7 @@
       <key code="45"  action="ab06_n" />
       <key code="46"  action="ab07_m" />
       <key code="43"  output="," />
-      <key code="47"  output="." />
+      <key code="47"  action="ab09_." />
       <key code="44"  output="/" />
 
       <!-- Pinky keys -->
@@ -206,7 +206,7 @@
       <key code="21"  output="$" />
       <key code="23"  output="%" />
       <key code="22"  output="^" />
-      <key code="26"  output="&#x0026;" />
+      <key code="26"  action="ae07_x0026" />
       <key code="28"  output="*" />
       <key code="25"  action="ae09_(" />
       <key code="29"  action="ae10_)" />
@@ -253,7 +253,7 @@
       <key code="33"  output="{" />
       <key code="30"  output="}" />
       <key code="39"  output="&#x0022;" />
-      <key code="50"  output="~" />
+      <key code="50"  action="tlde_~" />
       <key code="42"  output="|" />
       <key code="10"  action="lsgt_x003e" />
 
@@ -371,7 +371,7 @@
       <key code="45"  action="ab06_N" />
       <key code="46"  action="ab07_M" />
       <key code="43"  output="," />
-      <key code="47"  output="." />
+      <key code="47"  action="ab09_." />
       <key code="44"  output="/" />
 
       <!-- Pinky keys -->
@@ -455,19 +455,19 @@
     <keyMap index="3">
       <!-- Digits -->
       <key code="18"  output="¡" />
-      <key code="19"  output="ª" />
-      <key code="20"  output="º" />
+      <key code="19"  output="“" />
+      <key code="20"  output="”" />
       <key code="21"  output="¢" />
       <key code="23"  output="€" />
       <key code="22"  action="dead_circumflex" />
-      <key code="26"  output="„" />
+      <key code="26"  output="…" />
       <key code="28"  output="ß" />
-      <key code="25"  output="“" />
-      <key code="29"  output="”" />
+      <key code="25"  output="×" />
+      <key code="29"  output="÷" />
 
       <!-- Letters, first row -->
       <key code="12"  output="å" />
-      <key code="13"  action="ad02_æ" />
+      <key code="13"  output="æ" />
       <key code="14"  output="ë" />
       <key code="15"  output="è" />
       <key code="17"  output="ø" />
@@ -503,12 +503,12 @@
 
       <!-- Pinky keys -->
       <key code="27"  output="–" />
-      <key code="24"  output="°" />
+      <key code="24"  output="±" />
       <key code="33"  output="«" />
       <key code="30"  output="»" />
       <key code="39"  action="dead_acute" />
       <key code="50"  action="dead_grave" />
-      <key code="42"  output="&#x0010;" />
+      <key code="42"  output="°" />
       <key code="10"  action="dead_1dk" />
 
       <!-- Space bar -->
@@ -581,20 +581,20 @@
     <!-- Option + Shift -->
     <keyMap index="4">
       <!-- Digits -->
-      <key code="18"  action="dead_abovedot" />
-      <key code="19"  action="dead_doubleacute" />
-      <key code="20"  action="dead_macron" />
+      <key code="18"  output="†" />
+      <key code="19"  output="‘" />
+      <key code="20"  output="’" />
       <key code="21"  output="¥" />
       <key code="23"  output="£" />
       <key code="22"  action="dead_caron" />
-      <key code="26"  output="‚" />
-      <key code="28"  action="dead_greek" />
-      <key code="25"  output="‘" />
-      <key code="29"  output="’" />
+      <key code="26"  output="•" />
+      <key code="28"  output="ẞ" />
+      <key code="25"  output="≤" />
+      <key code="29"  output="≥" />
 
       <!-- Letters, first row -->
       <key code="12"  output="Å" />
-      <key code="13"  action="ad02_Æ" />
+      <key code="13"  output="Æ" />
       <key code="14"  output="Ë" />
       <key code="15"  output="È" />
       <key code="17"  output="Ø" />
@@ -626,17 +626,17 @@
       <key code="46"  output="Ì" />
       <key code="43"  action="dead_ogonek" />
       <key code="47"  output="Œ" />
-      <key code="44"  action="dead_stroke" />
+      <key code="44"  output="‡" />
 
       <!-- Pinky keys -->
       <key code="27"  output="—" />
-      <key code="24"  action="dead_abovering" />
+      <key code="24"  output="≠" />
       <key code="33"  output="‹" />
       <key code="30"  output="›" />
       <key code="39"  action="dead_diaeresis" />
       <key code="50"  action="dead_tilde" />
-      <key code="42"  output="&#x0010;" />
-      <key code="10"  output="¬" />
+      <key code="42"  action="dead_abovering" />
+      <key code="10"  action="dead_greek" />
 
       <!-- Space bar -->
       <key code="49"  action="spce_x0020" />
@@ -716,9 +716,6 @@
     <action id="dead_acute">
       <when state="none" next="acute" />
     </action>
-    <action id="dead_doubleacute">
-      <when state="none" next="doubleacute" />
-    </action>
     <action id="dead_circumflex">
       <when state="none" next="circumflex" />
     </action>
@@ -727,9 +724,6 @@
     </action>
     <action id="dead_tilde">
       <when state="none" next="tilde" />
-    </action>
-    <action id="dead_macron">
-      <when state="none" next="macron" />
     </action>
     <action id="dead_diaeresis">
       <when state="none" next="diaeresis" />
@@ -742,12 +736,6 @@
     </action>
     <action id="dead_ogonek">
       <when state="none" next="ogonek" />
-    </action>
-    <action id="dead_stroke">
-      <when state="none" next="stroke" />
-    </action>
-    <action id="dead_abovedot">
-      <when state="none" next="abovedot" />
     </action>
     <action id="dead_greek">
       <when state="none" next="greek" />
@@ -786,8 +774,13 @@
     </action>
     <action id="ae07_7">
       <when state="none"       output="7" />
+      <when state="1dk"        output="„" />
       <when state="circumflex" output="⁷" />
       <when state="caron"      output="₇" />
+    </action>
+    <action id="ae07_x0026">
+      <when state="none"       output="&#x0026;" />
+      <when state="1dk"        output="‚" />
     </action>
     <action id="ae08_8">
       <when state="none"       output="8" />
@@ -831,7 +824,6 @@
       <when state="circumflex" output="ŵ" />
       <when state="diaeresis"  output="ẅ" />
       <when state="abovering"  output="ẘ" />
-      <when state="abovedot"   output="ẇ" />
       <when state="greek"      output="ω" />
     </action>
     <action id="ad02_W">
@@ -840,16 +832,7 @@
       <when state="acute"      output="Ẃ" />
       <when state="circumflex" output="Ŵ" />
       <when state="diaeresis"  output="Ẅ" />
-      <when state="abovedot"   output="Ẇ" />
       <when state="greek"      output="Ω" />
-    </action>
-    <action id="ad02_æ">
-      <when state="none"       output="æ" />
-      <when state="macron"     output="ǣ" />
-    </action>
-    <action id="ad02_Æ">
-      <when state="none"       output="Æ" />
-      <when state="macron"     output="Ǣ" />
     </action>
     <action id="ad03_e">
       <when state="none"       output="e" />
@@ -858,12 +841,9 @@
       <when state="circumflex" output="ê" />
       <when state="caron"      output="ě" />
       <when state="tilde"      output="ẽ" />
-      <when state="macron"     output="ē" />
       <when state="diaeresis"  output="ë" />
       <when state="cedilla"    output="ȩ" />
       <when state="ogonek"     output="ę" />
-      <when state="stroke"     output="ɇ" />
-      <when state="abovedot"   output="ė" />
       <when state="greek"      output="ε" />
     </action>
     <action id="ad03_E">
@@ -873,21 +853,17 @@
       <when state="circumflex" output="Ê" />
       <when state="caron"      output="Ě" />
       <when state="tilde"      output="Ẽ" />
-      <when state="macron"     output="Ē" />
       <when state="diaeresis"  output="Ë" />
       <when state="cedilla"    output="Ȩ" />
       <when state="ogonek"     output="Ę" />
-      <when state="stroke"     output="Ɇ" />
-      <when state="abovedot"   output="Ė" />
       <when state="greek"      output="Ε" />
     </action>
     <action id="ad04_r">
       <when state="none"       output="r" />
+      <when state="1dk"        output="®" />
       <when state="acute"      output="ŕ" />
       <when state="caron"      output="ř" />
       <when state="cedilla"    output="ŗ" />
-      <when state="stroke"     output="ɍ" />
-      <when state="abovedot"   output="ṙ" />
       <when state="greek"      output="ρ" />
     </action>
     <action id="ad04_R">
@@ -895,25 +871,21 @@
       <when state="acute"      output="Ŕ" />
       <when state="caron"      output="Ř" />
       <when state="cedilla"    output="Ŗ" />
-      <when state="stroke"     output="Ɍ" />
-      <when state="abovedot"   output="Ṙ" />
       <when state="greek"      output="Ρ" />
     </action>
     <action id="ad05_t">
       <when state="none"       output="t" />
+      <when state="1dk"        output="þ" />
       <when state="caron"      output="ť" />
       <when state="diaeresis"  output="ẗ" />
       <when state="cedilla"    output="ţ" />
-      <when state="stroke"     output="ŧ" />
-      <when state="abovedot"   output="ṫ" />
       <when state="greek"      output="τ" />
     </action>
     <action id="ad05_T">
       <when state="none"       output="T" />
+      <when state="1dk"        output="Þ" />
       <when state="caron"      output="Ť" />
       <when state="cedilla"    output="Ţ" />
-      <when state="stroke"     output="Ŧ" />
-      <when state="abovedot"   output="Ṫ" />
       <when state="greek"      output="Τ" />
     </action>
     <action id="ad06_y">
@@ -922,11 +894,8 @@
       <when state="acute"      output="ý" />
       <when state="circumflex" output="ŷ" />
       <when state="tilde"      output="ỹ" />
-      <when state="macron"     output="ȳ" />
       <when state="diaeresis"  output="ÿ" />
       <when state="abovering"  output="ẙ" />
-      <when state="stroke"     output="ɏ" />
-      <when state="abovedot"   output="ẏ" />
       <when state="greek"      output="ψ" />
     </action>
     <action id="ad06_Y">
@@ -935,40 +904,31 @@
       <when state="acute"      output="Ý" />
       <when state="circumflex" output="Ŷ" />
       <when state="tilde"      output="Ỹ" />
-      <when state="macron"     output="Ȳ" />
       <when state="diaeresis"  output="Ÿ" />
-      <when state="stroke"     output="Ɏ" />
-      <when state="abovedot"   output="Ẏ" />
       <when state="greek"      output="Ψ" />
     </action>
     <action id="ad07_u">
       <when state="none"       output="u" />
       <when state="grave"      output="ù" />
       <when state="acute"      output="ú" />
-      <when state="doubleacute" output="ű" />
       <when state="circumflex" output="û" />
       <when state="caron"      output="ǔ" />
       <when state="tilde"      output="ũ" />
-      <when state="macron"     output="ū" />
       <when state="diaeresis"  output="ü" />
       <when state="abovering"  output="ů" />
       <when state="ogonek"     output="ų" />
-      <when state="stroke"     output="ʉ" />
       <when state="greek"      output="υ" />
     </action>
     <action id="ad07_U">
       <when state="none"       output="U" />
       <when state="grave"      output="Ù" />
       <when state="acute"      output="Ú" />
-      <when state="doubleacute" output="Ű" />
       <when state="circumflex" output="Û" />
       <when state="caron"      output="Ǔ" />
       <when state="tilde"      output="Ũ" />
-      <when state="macron"     output="Ū" />
       <when state="diaeresis"  output="Ü" />
       <when state="abovering"  output="Ů" />
       <when state="ogonek"     output="Ų" />
-      <when state="stroke"     output="Ʉ" />
       <when state="greek"      output="Υ" />
     </action>
     <action id="ad08_i">
@@ -978,11 +938,8 @@
       <when state="circumflex" output="î" />
       <when state="caron"      output="ǐ" />
       <when state="tilde"      output="ĩ" />
-      <when state="macron"     output="ī" />
       <when state="diaeresis"  output="ï" />
       <when state="ogonek"     output="į" />
-      <when state="stroke"     output="ɨ" />
-      <when state="abovedot"   output="ı" />
       <when state="greek"      output="ι" />
     </action>
     <action id="ad08_I">
@@ -992,72 +949,57 @@
       <when state="circumflex" output="Î" />
       <when state="caron"      output="Ǐ" />
       <when state="tilde"      output="Ĩ" />
-      <when state="macron"     output="Ī" />
       <when state="diaeresis"  output="Ï" />
       <when state="ogonek"     output="Į" />
-      <when state="stroke"     output="Ɨ" />
-      <when state="abovedot"   output="İ" />
       <when state="greek"      output="Ι" />
     </action>
     <action id="ad09_o">
       <when state="none"       output="o" />
+      <when state="1dk"        output="º" />
       <when state="grave"      output="ò" />
       <when state="acute"      output="ó" />
-      <when state="doubleacute" output="ő" />
       <when state="circumflex" output="ô" />
       <when state="caron"      output="ǒ" />
       <when state="tilde"      output="õ" />
-      <when state="macron"     output="ō" />
       <when state="diaeresis"  output="ö" />
       <when state="ogonek"     output="ǫ" />
-      <when state="stroke"     output="ø" />
-      <when state="abovedot"   output="ȯ" />
       <when state="greek"      output="ο" />
     </action>
     <action id="ad09_O">
       <when state="none"       output="O" />
       <when state="grave"      output="Ò" />
       <when state="acute"      output="Ó" />
-      <when state="doubleacute" output="Ő" />
       <when state="circumflex" output="Ô" />
       <when state="caron"      output="Ǒ" />
       <when state="tilde"      output="Õ" />
-      <when state="macron"     output="Ō" />
       <when state="diaeresis"  output="Ö" />
       <when state="ogonek"     output="Ǫ" />
-      <when state="stroke"     output="Ø" />
-      <when state="abovedot"   output="Ȯ" />
       <when state="greek"      output="Ο" />
     </action>
     <action id="ad10_p">
       <when state="none"       output="p" />
+      <when state="1dk"        output="¶" />
       <when state="acute"      output="ṕ" />
-      <when state="stroke"     output="ᵽ" />
-      <when state="abovedot"   output="ṗ" />
       <when state="greek"      output="π" />
     </action>
     <action id="ad10_P">
       <when state="none"       output="P" />
       <when state="acute"      output="Ṕ" />
-      <when state="stroke"     output="Ᵽ" />
-      <when state="abovedot"   output="Ṗ" />
       <when state="greek"      output="Π" />
     </action>
 
     <!-- Letters, second row -->
     <action id="ac01_a">
       <when state="none"       output="a" />
+      <when state="1dk"        output="ª" />
       <when state="grave"      output="à" />
       <when state="acute"      output="á" />
       <when state="circumflex" output="â" />
       <when state="caron"      output="ǎ" />
       <when state="tilde"      output="ã" />
-      <when state="macron"     output="ā" />
       <when state="diaeresis"  output="ä" />
       <when state="abovering"  output="å" />
       <when state="ogonek"     output="ą" />
-      <when state="stroke"     output="ⱥ" />
-      <when state="abovedot"   output="ȧ" />
       <when state="greek"      output="α" />
     </action>
     <action id="ac01_A">
@@ -1067,21 +1009,18 @@
       <when state="circumflex" output="Â" />
       <when state="caron"      output="Ǎ" />
       <when state="tilde"      output="Ã" />
-      <when state="macron"     output="Ā" />
       <when state="diaeresis"  output="Ä" />
       <when state="abovering"  output="Å" />
       <when state="ogonek"     output="Ą" />
-      <when state="stroke"     output="Ⱥ" />
-      <when state="abovedot"   output="Ȧ" />
       <when state="greek"      output="Α" />
     </action>
     <action id="ac02_s">
       <when state="none"       output="s" />
+      <when state="1dk"        output="§" />
       <when state="acute"      output="ś" />
       <when state="circumflex" output="ŝ" />
       <when state="caron"      output="š" />
       <when state="cedilla"    output="ş" />
-      <when state="abovedot"   output="ṡ" />
       <when state="greek"      output="σ" />
     </action>
     <action id="ac02_S">
@@ -1090,33 +1029,28 @@
       <when state="circumflex" output="Ŝ" />
       <when state="caron"      output="Š" />
       <when state="cedilla"    output="Ş" />
-      <when state="abovedot"   output="Ṡ" />
       <when state="greek"      output="Σ" />
     </action>
     <action id="ac03_d">
       <when state="none"       output="d" />
+      <when state="1dk"        output="ð" />
       <when state="caron"      output="ď" />
       <when state="cedilla"    output="ḑ" />
-      <when state="stroke"     output="đ" />
-      <when state="abovedot"   output="ḋ" />
       <when state="greek"      output="δ" />
     </action>
     <action id="ac03_D">
       <when state="none"       output="D" />
+      <when state="1dk"        output="Ð" />
       <when state="caron"      output="Ď" />
       <when state="cedilla"    output="Ḑ" />
-      <when state="stroke"     output="Đ" />
-      <when state="abovedot"   output="Ḋ" />
       <when state="greek"      output="Δ" />
     </action>
     <action id="ac04_f">
       <when state="none"       output="f" />
-      <when state="abovedot"   output="ḟ" />
       <when state="greek"      output="φ" />
     </action>
     <action id="ac04_F">
       <when state="none"       output="F" />
-      <when state="abovedot"   output="Ḟ" />
       <when state="greek"      output="Φ" />
     </action>
     <action id="ac05_g">
@@ -1124,10 +1058,7 @@
       <when state="acute"      output="ǵ" />
       <when state="circumflex" output="ĝ" />
       <when state="caron"      output="ǧ" />
-      <when state="macron"     output="ḡ" />
       <when state="cedilla"    output="ģ" />
-      <when state="stroke"     output="ǥ" />
-      <when state="abovedot"   output="ġ" />
       <when state="greek"      output="γ" />
     </action>
     <action id="ac05_G">
@@ -1135,10 +1066,7 @@
       <when state="acute"      output="Ǵ" />
       <when state="circumflex" output="Ĝ" />
       <when state="caron"      output="Ǧ" />
-      <when state="macron"     output="Ḡ" />
       <when state="cedilla"    output="Ģ" />
-      <when state="stroke"     output="Ǥ" />
-      <when state="abovedot"   output="Ġ" />
       <when state="greek"      output="Γ" />
     </action>
     <action id="ac06_h">
@@ -1147,8 +1075,6 @@
       <when state="caron"      output="ȟ" />
       <when state="diaeresis"  output="ḧ" />
       <when state="cedilla"    output="ḩ" />
-      <when state="stroke"     output="ħ" />
-      <when state="abovedot"   output="ḣ" />
       <when state="greek"      output="η" />
     </action>
     <action id="ac06_H">
@@ -1157,21 +1083,16 @@
       <when state="caron"      output="Ȟ" />
       <when state="diaeresis"  output="Ḧ" />
       <when state="cedilla"    output="Ḩ" />
-      <when state="stroke"     output="Ħ" />
-      <when state="abovedot"   output="Ḣ" />
       <when state="greek"      output="Η" />
     </action>
     <action id="ac07_j">
       <when state="none"       output="j" />
       <when state="circumflex" output="ĵ" />
-      <when state="stroke"     output="ɉ" />
-      <when state="abovedot"   output="ȷ" />
       <when state="greek"      output="θ" />
     </action>
     <action id="ac07_J">
       <when state="none"       output="J" />
       <when state="circumflex" output="Ĵ" />
-      <when state="stroke"     output="Ɉ" />
       <when state="greek"      output="Θ" />
     </action>
     <action id="ac08_k">
@@ -1193,8 +1114,6 @@
       <when state="acute"      output="ĺ" />
       <when state="caron"      output="ľ" />
       <when state="cedilla"    output="ļ" />
-      <when state="stroke"     output="ł" />
-      <when state="abovedot"   output="ŀ" />
       <when state="greek"      output="λ" />
     </action>
     <action id="ac09_L">
@@ -1202,8 +1121,6 @@
       <when state="acute"      output="Ĺ" />
       <when state="caron"      output="Ľ" />
       <when state="cedilla"    output="Ļ" />
-      <when state="stroke"     output="Ł" />
-      <when state="abovedot"   output="Ŀ" />
       <when state="greek"      output="Λ" />
     </action>
 
@@ -1213,8 +1130,6 @@
       <when state="acute"      output="ź" />
       <when state="circumflex" output="ẑ" />
       <when state="caron"      output="ž" />
-      <when state="stroke"     output="ƶ" />
-      <when state="abovedot"   output="ż" />
       <when state="greek"      output="ζ" />
     </action>
     <action id="ab01_Z">
@@ -1222,30 +1137,25 @@
       <when state="acute"      output="Ź" />
       <when state="circumflex" output="Ẑ" />
       <when state="caron"      output="Ž" />
-      <when state="stroke"     output="Ƶ" />
-      <when state="abovedot"   output="Ż" />
       <when state="greek"      output="Ζ" />
     </action>
     <action id="ab02_x">
       <when state="none"       output="x" />
       <when state="diaeresis"  output="ẍ" />
-      <when state="abovedot"   output="ẋ" />
       <when state="greek"      output="ξ" />
     </action>
     <action id="ab02_X">
       <when state="none"       output="X" />
       <when state="diaeresis"  output="Ẍ" />
-      <when state="abovedot"   output="Ẋ" />
       <when state="greek"      output="Ξ" />
     </action>
     <action id="ab03_c">
       <when state="none"       output="c" />
+      <when state="1dk"        output="©" />
       <when state="acute"      output="ć" />
       <when state="circumflex" output="ĉ" />
       <when state="caron"      output="č" />
       <when state="cedilla"    output="ç" />
-      <when state="stroke"     output="ȼ" />
-      <when state="abovedot"   output="ċ" />
     </action>
     <action id="ab03_C">
       <when state="none"       output="C" />
@@ -1253,8 +1163,6 @@
       <when state="circumflex" output="Ĉ" />
       <when state="caron"      output="Č" />
       <when state="cedilla"    output="Ç" />
-      <when state="stroke"     output="Ȼ" />
-      <when state="abovedot"   output="Ċ" />
     </action>
     <action id="ab04_v">
       <when state="none"       output="v" />
@@ -1266,14 +1174,10 @@
     </action>
     <action id="ab05_b">
       <when state="none"       output="b" />
-      <when state="stroke"     output="ƀ" />
-      <when state="abovedot"   output="ḃ" />
       <when state="greek"      output="β" />
     </action>
     <action id="ab05_B">
       <when state="none"       output="B" />
-      <when state="stroke"     output="Ƀ" />
-      <when state="abovedot"   output="Ḃ" />
       <when state="greek"      output="Β" />
     </action>
     <action id="ab06_n">
@@ -1283,7 +1187,6 @@
       <when state="caron"      output="ň" />
       <when state="tilde"      output="ñ" />
       <when state="cedilla"    output="ņ" />
-      <when state="abovedot"   output="ṅ" />
       <when state="greek"      output="ν" />
     </action>
     <action id="ab06_N">
@@ -1293,35 +1196,39 @@
       <when state="caron"      output="Ň" />
       <when state="tilde"      output="Ñ" />
       <when state="cedilla"    output="Ņ" />
-      <when state="abovedot"   output="Ṅ" />
       <when state="greek"      output="Ν" />
     </action>
     <action id="ab07_m">
       <when state="none"       output="m" />
+      <when state="1dk"        output="™" />
       <when state="acute"      output="ḿ" />
-      <when state="abovedot"   output="ṁ" />
       <when state="greek"      output="μ" />
     </action>
     <action id="ab07_M">
       <when state="none"       output="M" />
       <when state="acute"      output="Ḿ" />
-      <when state="abovedot"   output="Ṁ" />
       <when state="greek"      output="Μ" />
     </action>
     <action id="ab08_x003c">
       <when state="none"       output="&#x003c;" />
+      <when state="1dk"        output="←" />
       <when state="tilde"      output="≲" />
-      <when state="stroke"     output="≮" />
+    </action>
+    <action id="ab09_.">
+      <when state="none"       output="." />
+      <when state="1dk"        output="·" />
+      <when state="circumflex" output="·" />
     </action>
     <action id="ab09_x003e">
       <when state="none"       output="&#x003e;" />
+      <when state="1dk"        output="→" />
       <when state="tilde"      output="≳" />
-      <when state="stroke"     output="≯" />
     </action>
 
     <!-- Pinky keys -->
     <action id="ae11_-">
       <when state="none"       output="-" />
+      <when state="1dk"        output="−" />
       <when state="circumflex" output="⁻" />
       <when state="caron"      output="₋" />
     </action>
@@ -1330,22 +1237,25 @@
       <when state="circumflex" output="⁼" />
       <when state="caron"      output="₌" />
       <when state="tilde"      output="≃" />
-      <when state="stroke"     output="≠" />
     </action>
     <action id="ae12_+">
       <when state="none"       output="+" />
       <when state="circumflex" output="⁺" />
       <when state="caron"      output="₊" />
     </action>
+    <action id="tlde_~">
+      <when state="none"       output="~" />
+      <when state="1dk"        output="≈" />
+    </action>
     <action id="lsgt_x003c">
       <when state="none"       output="&#x003c;" />
+      <when state="1dk"        output="←" />
       <when state="tilde"      output="≲" />
-      <when state="stroke"     output="≮" />
     </action>
     <action id="lsgt_x003e">
       <when state="none"       output="&#x003e;" />
+      <when state="1dk"        output="→" />
       <when state="tilde"      output="≳" />
-      <when state="stroke"     output="≯" />
     </action>
 
     <!-- Space bar -->
@@ -1354,17 +1264,13 @@
       <when state="1dk"        output="*" />
       <when state="grave"      output="`" />
       <when state="acute"      output="'" />
-      <when state="doubleacute" output="”" />
       <when state="circumflex" output="^" />
       <when state="caron"      output="ˇ" />
       <when state="tilde"      output="~" />
-      <when state="macron"     output="¯" />
       <when state="diaeresis"  output="&#x0022;" />
-      <when state="abovering"  output="˚" />
+      <when state="abovering"  output="°" />
       <when state="cedilla"    output="¸" />
       <when state="ogonek"     output="˛" />
-      <when state="stroke"     output="/" />
-      <when state="abovedot"   output="˙" />
       <when state="greek"      output="µ" />
     </action>
     <action id="spce_x00a0">
@@ -1372,17 +1278,13 @@
       <when state="1dk"        output="*" />
       <when state="grave"      output="`" />
       <when state="acute"      output="'" />
-      <when state="doubleacute" output="”" />
       <when state="circumflex" output="^" />
       <when state="caron"      output="ˇ" />
       <when state="tilde"      output="~" />
-      <when state="macron"     output="¯" />
       <when state="diaeresis"  output="&#x0022;" />
-      <when state="abovering"  output="˚" />
+      <when state="abovering"  output="°" />
       <when state="cedilla"    output="¸" />
       <when state="ogonek"     output="˛" />
-      <when state="stroke"     output="/" />
-      <when state="abovedot"   output="˙" />
       <when state="greek"      output="µ" />
     </action>
     <action id="spce_x202f">
@@ -1390,17 +1292,13 @@
       <when state="1dk"        output="*" />
       <when state="grave"      output="`" />
       <when state="acute"      output="'" />
-      <when state="doubleacute" output="”" />
       <when state="circumflex" output="^" />
       <when state="caron"      output="ˇ" />
       <when state="tilde"      output="~" />
-      <when state="macron"     output="¯" />
       <when state="diaeresis"  output="&#x0022;" />
-      <when state="abovering"  output="˚" />
+      <when state="abovering"  output="°" />
       <when state="cedilla"    output="¸" />
       <when state="ogonek"     output="˛" />
-      <when state="stroke"     output="/" />
-      <when state="abovedot"   output="˙" />
       <when state="greek"      output="µ" />
     </action>
   </actions>
@@ -1409,17 +1307,13 @@
     <when state="1dk"        output="*" />
     <when state="grave"      output="`" />
     <when state="acute"      output="´" />
-    <when state="doubleacute" output="˝" />
     <when state="circumflex" output="^" />
     <when state="caron"      output="ˇ" />
     <when state="tilde"      output="~" />
-    <when state="macron"     output="ˉ" />
     <when state="diaeresis"  output="¨" />
-    <when state="abovering"  output="˚" />
+    <when state="abovering"  output="°" />
     <when state="cedilla"    output="¸" />
     <when state="ogonek"     output="˛" />
-    <when state="stroke"     output="/" />
-    <when state="abovedot"   output="˙" />
     <when state="greek"      output="µ" />
   </terminators>
 </keyboard>

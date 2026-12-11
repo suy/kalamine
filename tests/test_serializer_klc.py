@@ -236,6 +236,7 @@ def test_intl_deadkeys():
         002b	207a	// + -> ⁺
         002d	207b	// - -> ⁻
         003d	207c	// = -> ⁼
+        002e	00b7	// . -> ·
         0020	005e	//   -> ^
         //}}}
 
@@ -362,7 +363,7 @@ def test_prog_deadkeys():
     )
 
     deadkeys = klc_deadkeys(LAYOUTS["prog"])
-    assert len(deadkeys) == 153
+    assert len(deadkeys) == 154
     assert deadkeys == split(
         """
         // DEADKEY: GRAVE //{{{
@@ -468,6 +469,7 @@ def test_prog_deadkeys():
         002b	207a	// + -> ⁺
         002d	207b	// - -> ⁻
         003d	207c	// = -> ⁼
+        002e	00b7	// . -> ·
         0020	005e	//   -> ^
         //}}}
 

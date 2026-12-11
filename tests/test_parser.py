@@ -63,7 +63,8 @@ def test_intl():  # 1dk + dead keys
     assert "*~" in layout.dead_keys
     assert len(layout.dead_keys["**"]) == 15
     assert len(layout.dead_keys["*`"]) == 18
-    assert len(layout.dead_keys["*^"]) == 43
+    assert len(layout.dead_keys["*^"]) == 44
+    assert layout.dead_keys["*^"]["."] == "·"
     assert len(layout.dead_keys["*¨"]) == 21
     assert len(layout.dead_keys["*~"]) == 21
 
@@ -80,7 +81,7 @@ def test_intl():  # 1dk + dead keys
     assert "*~" in layout.dead_keys
     assert len(layout.dead_keys["**"]) == 15
     assert len(layout.dead_keys["*`"]) == 18
-    assert len(layout.dead_keys["*^"]) == 43
+    assert len(layout.dead_keys["*^"]) == 44
     assert len(layout.dead_keys["*¨"]) == 21
     assert len(layout.dead_keys["*~"]) == 21
 

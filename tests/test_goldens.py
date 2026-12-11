@@ -90,7 +90,7 @@ def test_golden(layout_name: str, output_name: str) -> None:
 
 def klc_dead_key_ids(layout_name: str) -> list:
     klc_text = generate(build_layout(layout_name), "klc")
-    return re.findall(r"^DEADKEY\t([0-9A-F]{4})$", klc_text, flags=re.MULTILINE)
+    return re.findall(r"^DEADKEY\t([0-9a-f]{4})$", klc_text, flags=re.MULTILINE)
 
 
 def klc_virtual_keys(layout_name: str) -> list:
@@ -103,9 +103,8 @@ def klc_virtual_keys(layout_name: str) -> list:
 def test_no_dead_key_id_twice(layout_name: str) -> None:
     """Invariant: two dead keys must never share a 4-hex-digit ID in a KLC.
 
-    Windows keeps only one table per ID. Without a fix, the `diacra` layout
-    suffers from this. The 1dk identity (`'`) and dead acute (`*´`) both map to
-    DEADKEY 0027 in KLC.
+    Windows keeps only one table per ID. Diacra used to emit DEADKEY 0027
+    for both the 1dk identity (`'`) and dead acute (`*´`).
     """
     ids = klc_dead_key_ids(layout_name)
     assert len(ids) == len(set(ids)), f"duplicate dead-key IDs: {sorted(ids)}"
