@@ -21,17 +21,17 @@ xkb_keymap {
 
   // Base layer + dead key
   // ┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┲━━━━━━━━━━┓
-  // │ ~ ≈ │ !   │ @   │ #   │ $   │ %   │ ^   │ & ‚ │ *   │ (   │ )   │ _   │ +   ┃          ┃
-  // │ `   │ 1   │ 2   │ 3   │ 4   │ 5   │ 6   │ 7 „ │ 8   │ 9   │ 0   │ - − │ =   ┃ ⌫        ┃
+  // │ ~ ≈ │ !   │ @   │ #   │ $   │ %   │ ^   │ & • │ *   │ (   │ )   │ _   │ + ± ┃          ┃
+  // │ `   │ 1 † │ 2 ‡ │ 3   │ 4   │ 5   │ 6   │ 7 … │ 8   │ 9   │ 0   │ - − │ =   ┃ ⌫        ┃
   // ┢━━━━━┷━━┱──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┺━━┳━━━━━━━┫
-  // ┃        ┃ Q   │ W   │ E   │ R   │ T   │ Y   │ U   │ I   │ O   │ P   │ {   │ }   ┃       ┃
-  // ┃ ↹      ┃     │     │     │   ® │   þ │     │     │     │   º │   ¶ │ [   │ ]   ┃       ┃
+  // ┃        ┃ Q   │ W   │ E   │ R   │ T   │ Y   │ U   │ I   │ O   │ P   │ { ≰ │ } ≱ ┃       ┃
+  // ┃ ↹      ┃     │     │     │   ® │   þ │     │     │     │   º │   ¶ │ [ ≤ │ ] ≥ ┃       ┃
   // ┣━━━━━━━━┻┱────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┴┬────┺┓  ⏎   ┃
   // ┃         ┃ A   │ S   │ D   │ F   │ G   │ H   │ J   │ K   │ L   │ :   │ "   │ |   ┃      ┃
   // ┃ ⇬       ┃   ª │   § │   ð │     │     │     │     │     │     │ ;   │ '   │ \   ┃      ┃
   // ┣━━━━━━┳━━┹──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┲━━┷━━━━━┻━━━━━━┫
   // ┃      ┃ > → │ Z   │ X   │ C   │ V   │ B   │ N   │ M   │ < ← │ > → │ ?   ┃               ┃
-  // ┃ ⇧    ┃ < ← │     │     │   © │     │     │     │   ™ │ ,   │ . · │ /   ┃ ⇧             ┃
+  // ┃ ⇧    ┃ < ← │     │   × │   © │     │     │     │   ™ │ ,   │ . · │ / ÷ ┃ ⇧             ┃
   // ┣━━━━━━┻┳━━━━┷━━┳━━┷━━━━┱┴─────┴─────┴─────┴─────┴─────┴─┲━━━┷━━━┳━┷━━━━━╋━━━━━━━┳━━━━━━━┫
   // ┃       ┃       ┃       ┃                                ┃       ┃       ┃       ┃       ┃
   // ┃ Ctrl  ┃ super ┃ Alt   ┃ ␣                              ┃ AltGr ┃ super ┃ menu  ┃ Ctrl  ┃
@@ -39,8 +39,8 @@ xkb_keymap {
 
   // AltGr layer
   // ┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┲━━━━━━━━━━┓
-  // │  *~ │   † │   ‘ │   ’ │   ¥ │   £ │  *ˇ │   • │     │   ≤ │   ≥ │   — │   ≠ ┃          ┃
-  // │  *` │   ¡ │   “ │   ” │   ¢ │   € │  *^ │   … │   ß │   × │   ÷ │   – │   ± ┃ ⌫        ┃
+  // │  *~ │  *˙ │  *” │  *¯ │   ¥ │   £ │  *ˇ │   ‚ │     │   ‘ │   ’ │   — │   ÷ ┃          ┃
+  // │  *` │   ¡ │   ½ │   · │   ¢ │   € │  *^ │   „ │   ß │   “ │   ” │   – │   × ┃ ⌫        ┃
   // ┢━━━━━┷━━┱──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┺━━┳━━━━━━━┫
   // ┃        ┃     │     │     │     │     │     │     │     │     │     │   ‹ │   › ┃       ┃
   // ┃ ↹      ┃   å │   æ │   ë │   è │   ø │   ù │   ü │   ï │   ö │   ò │   « │   » ┃       ┃
@@ -48,7 +48,7 @@ xkb_keymap {
   // ┃         ┃     │     │     │     │     │     │     │     │     │     │  *¨ │  *˚ ┃      ┃
   // ┃ ⇬       ┃   ä │   à │   é │   ê │   î │   û │   ú │   í │   ó │   ô │  *´ │   ° ┃      ┃
   // ┣━━━━━━┳━━┹──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┲━━┷━━━━━┻━━━━━━┫
-  // ┃      ┃  *µ │     │     │     │     │     │     │     │  *˛ │     │   ‡ ┃               ┃
+  // ┃      ┃  *µ │     │     │     │     │     │     │     │  *˛ │     │  */ ┃               ┃
   // ┃ ⇧    ┃  ** │   á │   â │   ç │   ã │   õ │   ñ │   ì │  *¸ │   œ │   ¿ ┃ ⇧             ┃
   // ┣━━━━━━┻┳━━━━┷━━┳━━┷━━━━┱┴─────┴─────┴─────┴─────┴─────┴─┲━━━┷━━━┳━┷━━━━━╋━━━━━━━┳━━━━━━━┫
   // ┃       ┃       ┃       ┃                                ┃       ┃       ┃       ┃       ┃
@@ -75,16 +75,16 @@ xkb_keymap {
     key.type[group2] = "TWO_LEVEL";
 
     // Digits
-    key <AE01> {[ 1               , exclam          , VoidSymbol      , VoidSymbol      ],[ exclamdown      , dagger          ]}; // 1 !     ¡ †
-    key <AE02> {[ 2               , at              , VoidSymbol      , VoidSymbol      ],[ U201C           , U2018           ]}; // 2 @     “ ‘
-    key <AE03> {[ 3               , numbersign      , VoidSymbol      , VoidSymbol      ],[ U201D           , U2019           ]}; // 3 #     ” ’
+    key <AE01> {[ 1               , exclam          , dagger          , doubledagger    ],[ exclamdown      , dead_abovedot   ]}; // 1 ! † ‡ ¡ ˙
+    key <AE02> {[ 2               , at              , doubledagger    , VoidSymbol      ],[ onehalf         , dead_doubleacute]}; // 2 @ ‡   ½ ˝
+    key <AE03> {[ 3               , numbersign      , VoidSymbol      , VoidSymbol      ],[ periodcentered  , dead_macron     ]}; // 3 #     · ˉ
     key <AE04> {[ 4               , dollar          , VoidSymbol      , VoidSymbol      ],[ cent            , yen             ]}; // 4 $     ¢ ¥
     key <AE05> {[ 5               , percent         , VoidSymbol      , VoidSymbol      ],[ EuroSign        , sterling        ]}; // 5 %     € £
     key <AE06> {[ 6               , asciicircum     , VoidSymbol      , VoidSymbol      ],[ dead_circumflex , dead_caron      ]}; // 6 ^     ^ ˇ
-    key <AE07> {[ 7               , ampersand       , U201E           , U201A           ],[ ellipsis        , U2022           ]}; // 7 & „ ‚ … •
+    key <AE07> {[ 7               , ampersand       , ellipsis        , U2022           ],[ U201E           , U201A           ]}; // 7 & … • „ ‚
     key <AE08> {[ 8               , asterisk        , VoidSymbol      , VoidSymbol      ],[ ssharp          , U1E9E           ]}; // 8 *     ß ẞ
-    key <AE09> {[ 9               , parenleft       , VoidSymbol      , VoidSymbol      ],[ multiply        , lessthanequal   ]}; // 9 (     × ≤
-    key <AE10> {[ 0               , parenright      , VoidSymbol      , VoidSymbol      ],[ division        , greaterthanequal]}; // 0 )     ÷ ≥
+    key <AE09> {[ 9               , parenleft       , VoidSymbol      , VoidSymbol      ],[ U201C           , U2018           ]}; // 9 (     “ ‘
+    key <AE10> {[ 0               , parenright      , VoidSymbol      , VoidSymbol      ],[ U201D           , U2019           ]}; // 0 )     ” ’
 
     // Letters, first row
     key <AD01> {[ q               , Q               , VoidSymbol      , VoidSymbol      ],[ aring           , Aring           ]}; // q Q     å Å
@@ -112,7 +112,7 @@ xkb_keymap {
 
     // Letters, third row
     key <AB01> {[ z               , Z               , VoidSymbol      , VoidSymbol      ],[ aacute          , Aacute          ]}; // z Z     á Á
-    key <AB02> {[ x               , X               , VoidSymbol      , VoidSymbol      ],[ acircumflex     , Acircumflex     ]}; // x X     â Â
+    key <AB02> {[ x               , X               , multiply        , VoidSymbol      ],[ acircumflex     , Acircumflex     ]}; // x X ×   â Â
     key <AB03> {[ c               , C               , copyright       , VoidSymbol      ],[ ccedilla        , Ccedilla        ]}; // c C ©   ç Ç
     key <AB04> {[ v               , V               , VoidSymbol      , VoidSymbol      ],[ atilde          , Atilde          ]}; // v V     ã Ã
     key <AB05> {[ b               , B               , VoidSymbol      , VoidSymbol      ],[ otilde          , Otilde          ]}; // b B     õ Õ
@@ -120,14 +120,14 @@ xkb_keymap {
     key <AB07> {[ m               , M               , trademark       , VoidSymbol      ],[ igrave          , Igrave          ]}; // m M ™   ì Ì
     key <AB08> {[ comma           , less            , VoidSymbol      , leftarrow       ],[ dead_cedilla    , dead_ogonek     ]}; // , <   ← ¸ ˛
     key <AB09> {[ period          , greater         , periodcentered  , rightarrow      ],[ oe              , OE              ]}; // . > · → œ Œ
-    key <AB10> {[ slash           , question        , VoidSymbol      , VoidSymbol      ],[ questiondown    , doubledagger    ]}; // / ?     ¿ ‡
+    key <AB10> {[ slash           , question        , division        , VoidSymbol      ],[ questiondown    , dead_stroke     ]}; // / ? ÷   ¿ /
 
     // Pinky keys
     key <AE11> {[ minus           , underscore      , U2212           , VoidSymbol      ],[ endash          , emdash          ]}; // - _ −   – —
-    key <AE12> {[ equal           , plus            , VoidSymbol      , VoidSymbol      ],[ plusminus       , notequal        ]}; // = +     ± ≠
+    key <AE12> {[ equal           , plus            , VoidSymbol      , plusminus       ],[ multiply        , division        ]}; // = +   ± × ÷
     key <AE13> {[ VoidSymbol      , VoidSymbol      , VoidSymbol      , VoidSymbol      ],[ VoidSymbol      , VoidSymbol      ]}; //
-    key <AD11> {[ bracketleft     , braceleft       , VoidSymbol      , VoidSymbol      ],[ guillemotleft   , U2039           ]}; // [ {     « ‹
-    key <AD12> {[ bracketright    , braceright      , VoidSymbol      , VoidSymbol      ],[ guillemotright  , U203A           ]}; // ] }     » ›
+    key <AD11> {[ bracketleft     , braceleft       , lessthanequal   , U2270           ],[ guillemotleft   , U2039           ]}; // [ { ≤ ≰ « ‹
+    key <AD12> {[ bracketright    , braceright      , greaterthanequal, U2271           ],[ guillemotright  , U203A           ]}; // ] } ≥ ≱ » ›
     key <AC11> {[ apostrophe      , quotedbl        , VoidSymbol      , VoidSymbol      ],[ dead_acute      , dead_diaeresis  ]}; // ' "     ´ ¨
     key <AB11> {[ VoidSymbol      , VoidSymbol      , VoidSymbol      , VoidSymbol      ],[ VoidSymbol      , VoidSymbol      ]}; //
     key <TLDE> {[ grave           , asciitilde      , VoidSymbol      , U2248           ],[ dead_grave      , dead_tilde      ]}; // ` ~   ≈ ` ~

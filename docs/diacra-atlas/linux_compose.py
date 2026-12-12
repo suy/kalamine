@@ -6,7 +6,7 @@ from pathlib import Path
 from render import draw
 
 SOURCE = Path('/usr/share/X11/locale/en_US.UTF-8/Compose')
-DEAD = 'circumflex caron acute grave diaeresis tilde cedilla ogonek abovering greek'.split()
+DEAD = 'circumflex caron acute grave diaeresis tilde cedilla ogonek abovering greek abovedot doubleacute macron stroke'.split()
 # X11 names for US punctuation, in ASCII order (letters/digits name themselves).
 PUNCT = dict(zip('!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~', '''exclam quotedbl numbersign dollar
 percent ampersand apostrophe parenleft parenright asterisk plus comma minus period slash colon

@@ -10,6 +10,8 @@ VARIABLE = '1234567890-=\\/I'
 PLANS = {
     'A': ('Direct access', '¡/¹ ²/ª ³/º ¢/¥ €/£ :circ./:caron „/‚ ß/ẞ “/‘ ”/’ –/— °/± ×/÷ ¿/… ·/:Greek'),
     'B': ('Writer’s prefix', '¡/† “/‘ ”/’ ¢/¥ €/£ :circ./:caron …/• ß/ẞ ×/≤ ÷/≥ –/— ±/≠ °/:ring ¿/‡ @/:Greek'),
+    # Keep B's first draft for the historical Markdown atlas.
+    'B2': ('Writer’s prefix, revised', '¡/:dot ½/:dbl.ac. ·/:macron ¢/¥ €/£ :circ./:caron „/‚ ß/ẞ “/‘ ”/’ –/— ×/÷ °/:ring ¿/:stroke @/:Greek'),
     'C': ('Math first', '¡/≠ ²/ª ³/º ¥/¢ €/£ :circ./√ ∑/∏ ß/ẞ ≤/← ≥/→ −/± ≈/≡ ×/÷ ¿/∞ :Greek/@'),
     'D': ('The facing page', '¡/† ¢/© £/¥ ×/÷ €/™ :circ./:Greek …/• ß/ẞ ←/≤ →/≥ –/— °/± ·/≠ ¿/‡ :Open/:Close'),
     'E': ('Raised and lowered', '¡/∫ ×/ª ÷/º ¢/¥ €/£ :circ./:Greek √/∞ ß/ẞ ≤/← ≥/→ −/± ≠/≈ °/… ¿/∑ :circ./:caron'),
@@ -31,7 +33,7 @@ def chart(letter, title, tokens):
     draw(letter, f'{letter}   /   {title}', cells)
 
 
-def draw(filename, heading, cells, *, next_key=False):
+def draw(filename, heading, cells, *, next_key=False, shared_only=False):
     # The linked images in Asciidoctor have a shrink-to-fit parent. A viewBox
     # alone gives Firefox an aspect ratio but no intrinsic size for that layout.
     root = ET.Element('svg', xmlns='http://www.w3.org/2000/svg', width='1372', height='530',
@@ -56,10 +58,12 @@ def draw(filename, heading, cells, *, next_key=False):
             plain, shifted = '<' if k == 'I' else k, SHIFT.get(k, k.upper())
             if next_key:
                 low, high = cells.get(plain, ''), cells.get(shifted, '')
+            elif isinstance(cells[k], tuple):
+                low, high = cells[k]  # explicit levels from a parsed layout
             else:
                 cell = cells[k]
                 low, high = cell.split('/') if '/' in cell else (cell, cell.upper())
-            inactive = next_key and not (low or high)
+            inactive = (shared_only and not (low and high)) or (next_key and not (low or high))
             key = ET.SubElement(root, 'g', transform=f'translate({x} {y})', **{'data-key': k})
             ET.SubElement(key, 'rect', width='98', height='98', rx='8',
                           fill='#e8edef' if inactive else '#fff4d6' if k == 'I' else '#ffffff',
@@ -84,6 +88,8 @@ def draw(filename, heading, cells, *, next_key=False):
     # Right-align the strip; only explain colors actually used on this chart.
     legend = [('Input', '#44565f', 89), ('Output', '#005967', 103)]
     legend += [('No entry', '#e8edef', 119)] if next_key else [('Prefix', '#843813', 94)]
+    if shared_only:
+        legend += [('Different binding', '#e8edef', 192)]
     legend += [('ISO key', '#fff4d6', 101)]
     x = 1360 - sum(width for _, _, width in legend)
     for label, color, width in legend:
@@ -103,6 +109,8 @@ indices = '0123456789()+-='
 BANKS = {
     'B-symbols': ('B   /   Symbols (1dk)   ·   after AltGr + ISO',
                   pairs('.aodDtTcrmsp7&<>~-', '·ªºðÐþÞ©®™§¶„‚←→≈−')),
+    'B2-symbols': ('B2   /   Symbols (1dk)   ·   after AltGr + ISO',
+                   pairs('.aodDtTcrmsp7&<>~-12x/[]{}+', '·ªºðÐþÞ©®™§¶…•←→≈−†‡×÷≤≥≰≱±')),
     'C-symbols': ('C   /   Symbols (1dk)   ·   after Shift + AltGr + ISO',
                   pairs('[]{}-_.dDtT0sb', '“”‘’–—…ðÐþÞ°§•')),
     'D-open': ('D   /   Open   ·   after AltGr + ISO', pairs("'2,[<?!", '‘“„«‹¿¡')),

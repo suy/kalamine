@@ -35,7 +35,7 @@ This is a guide to choosing a layout to prototype, not an installation guide. St
 |Apostrophe |Dead acute |Shift selects diaeresis: tap that chord, release it, then type `y` for `ÿ` or uppercase `Y` for `Ÿ`.
 |Backtick |Dead grave |Shift selects tilde. Portuguese `ã` and `õ` also have direct keys.
 |Comma |Dead cedilla |Shift selects ogonek. Composing is optional for `ç`: AltGr+C is faster.
-|6 |Dead circumflex |The printed caret is a reminder. Follow it with period for the proposed common route to `·` (U+00B7, not `ŀ`, `˙` or `•`). Linux already has that rule; Windows needs it added.
+|6 |Dead circumflex |The printed caret is a reminder. Follow it with period for the proposed common route to `·` (U+00B7, not `ŀ`, `˙` or `•`). Linux already has that rule; the fork also emits it on Windows.
 |===
 
 == One chord or two? How to read the atlas
@@ -89,10 +89,12 @@ image::A.svg[Direct-access keyboard,link={atlas}/A.svg]
 [[writer]]
 == B · Writer’s prefix
 
-*Give ISO to the signs that need a home, not a dedicated key.* Keep double and single curly quotes on 2 and 3, dashes on minus, ellipsis on 7. Use a second stroke for ordinals, legal marks, eth and thorn. This is my first choice for daily writing: `« »`, `¿ ¡`, `€` and the WEur letters remain immediate; a rare sign need not displace any of them.
+*Give ISO to the signs that need a home, not a dedicated key.* The first B draft moved curly quotes to 2/3. This revision returns them to 9/0: the printed parentheses already say “open here, close there”, and both WEur and EurKEY use these exact keys and levels. Keep dashes on minus. AltGr+7 opens a low double quote (`„`); add Shift for a low single (`‚`). This restores WEur’s 7/9/0 quotation cluster. The rarer ellipsis and bullet move to the same physical key behind Symbols. Use a second stroke for ordinals, legal marks, eth and thorn. This is my first choice for daily writing: `« »`, `¿ ¡`, `€` and the WEur letters remain immediate; a rare sign need not displace any of them.
 
 .B: AltGr+ISO opens the writer’s collection; add Shift to open Greek instead.
-image::B.svg[Writer’s keyboard,link={atlas}/B.svg]
+image::B2.svg[Revised writer’s keyboard,link={atlas}/B2.svg]
+
+Shift+AltGr on 1, 2 and 3 restores WEur’s dot above, double acute and macron (`ż ő ā`); slash restores dead stroke. Release it and tap `l` for `ł`, `h` for `ħ` or equals for `≠`. AltGr+2 gives `½` (the denominator is on the key). AltGr+3 gives `·`: the same physical key as Spanish Shift+3, without disturbing US Shift+3 (`#`). AltGr+equals gives `×`; add Shift for `÷`, exactly as on EurKEY.
 
 .B’s second stroke: press AltGr+ISO, release both, then type the input to the left of an arrow.
 [cols="1,3",options="header"]
@@ -101,14 +103,16 @@ image::B.svg[Writer’s keyboard,link={atlas}/B.svg]
 |Catalan dot and ordinals |period → `·`; `a` → `ª`; `o` → `º`
 |Eth and thorn |`d` → `ð`; `D` → `Ð`; `t` → `þ`; `T` → `Þ`
 |Commerce and editorial marks |`c` → `©`; `r` → `®`; `m` → `™`; `s` → `§`; `p` → `¶`
-|Low quotation marks |`7` → `„`; `&` (Shift+7) → `‚`
-|Arrows and math |`<` → `←`; `>` → `→`; `~` → `≈`; hyphen → `−`
+|Ellipsis and bullet |`7` → `…`; `&` (Shift+7) → `•`
+|Footnote signs |`1` → `†`; `2` → `‡` (first and second dagger). Neither takes a direct slot.
+|Arrows and math |`<` → `←`; `>` → `→`; `~` → `≈`; hyphen → `−`; plus → `±`; `x` → `×`; slash → `÷`
+|Comparisons |Left/right bracket → `≤ ≥`; shifted brackets (braces) → `≰ ≱`.
 |===
 
 .The same table laid out under your fingers
-image::B-symbols.svg[B after its Symbols prefix,link={atlas}/B-symbols.svg]
+image::B2-symbols.svg[Revised B after its Symbols prefix,link={atlas}/B2-symbols.svg]
 
-*Cost:* the dot takes two strokes. If that is the only irritation, move `·` to Shift+AltGr+1 in place of `†` before abandoning B. If Greek is the irritation, swap the two ISO chords before moving the operators.
+*Cost:* inequalities, ellipsis and bullet now need a prefix. The dot, multiply and divide have direct chords; their existing Symbols sequences remain as aliases. If Greek is the irritation, swap the two ISO chords before moving the operators.
 
 [[math]]
 == C · Math first
@@ -200,7 +204,7 @@ Then check ordinary writing, not just the novelty keys: _¡Qué vergüenza!_, _S
 |Direct output |Check both cases and exact Unicode, including `ß/ẞ`, `·` versus `˙`, and `µ` versus `μ`.
 |B/C Symbols |Use a Windows dead-key table and a latched XKB level. Specify the plain and shifted second stroke; test that ISO activates it and the latch releases after one key, especially with C’s shifted trigger.
 |D Open/Close |Use distinct Windows dead-key identities and separate Linux latched levels or groups. Check shifted inputs such as `<` after *each* prefix.
-|Stock accents |Add circumflex + period to the Windows table. For B, align ring + Space with Linux `°` rather than the present `˚`; recheck Windows dead-key ID uniqueness. B also has direct degree. Digits and the five raised/lowered operators are already in both source tables.
+|Stock accents |The fork now matches stock Compose for circumflex + period, ring + Space (`°`), double acute + Space (`˝`) and macron + Space (`¯`). Repeated macron is still a parity gap: Linux gives U+00AF, while Kalamine specifies U+02C9. Use macron + Space for the shared spacing character; verify repeat behavior before release. Keep checking Windows dead-key ID uniqueness. B also has direct degree. Digits and the five raised/lowered operators are already in both source tables.
 |Release check |Make a sequence → Unicode fixture. Compare actual Windows tables with a compiled XKB keymap and the intended Compose locale. Check whole enabled tables, Space, repeat, case and unmapped continuations, not just the examples. Smoke-test on both installed desktops. Do not require a private `.XCompose`; if stock behavior varies, narrow the guarantee or control the sequence on both platforms.
 |===
 
@@ -215,20 +219,20 @@ Use this table when deciding *what a change would displace*. Each cell lists *Al
 |===
 |Key |A · Direct |B · Writer |C · Math |D · Facing |E · Indices
 |ISO |· / Greek |Symbols / Greek |Greek / Symbols |Open / Close |circumflex / caron
-|1 |¡ / ¹ |¡ / † |¡ / ≠ |¡ / † |¡ / ∫
-|2 |² / ª |“ / ‘ |² / ª |¢ / © |× / ª
-|3 |³ / º |” / ’ |³ / º |£ / ¥ |÷ / º
+|1 |¡ / ¹ |¡ / dot above |¡ / ≠ |¡ / † |¡ / ∫
+|2 |² / ª |½ / double acute |² / ª |¢ / © |× / ª
+|3 |³ / º |· / macron |³ / º |£ / ¥ |÷ / º
 |4 |¢ / ¥ |¢ / ¥ |¥ / ¢ |× / ÷ |¢ / ¥
 |5 |€ / £ |€ / £ |€ / £ |€ / ™ |€ / £
 |6 |circumflex / caron |circumflex / caron |circumflex / √ |circumflex / Greek |circumflex / Greek
-|7 |„ / ‚ |… / • |∑ / ∏ |… / • |√ / ∞
+|7 |„ / ‚ |„ / ‚ |∑ / ∏ |… / • |√ / ∞
 |8 |ß / ẞ |ß / ẞ |ß / ẞ |ß / ẞ |ß / ẞ
-|9 |“ / ‘ |× / ≤ |≤ / ← |← / ≤ |≤ / ←
-|0 |” / ’ |÷ / ≥ |≥ / → |→ / ≥ |≥ / →
+|9 |“ / ‘ |“ / ‘ |≤ / ← |← / ≤ |≤ / ←
+|0 |” / ’ |” / ’ |≥ / → |→ / ≥ |≥ / →
 |Minus |– / — |– / — |− / ± |– / — |− / ±
-|Equals |° / ± |± / ≠ |≈ / ≡ |° / ± |≠ / ≈
+|Equals |° / ± |× / ÷ |≈ / ≡ |° / ± |≠ / ≈
 |Backslash |× / ÷ |° / ring |× / ÷ |· / ≠ |° / …
-|Slash |¿ / … |¿ / ‡ |¿ / ∞ |¿ / ‡ |¿ / ∑
+|Slash |¿ / … |¿ / stroke |¿ / ∞ |¿ / ‡ |¿ / ∑
 |===
 
 [appendix]
@@ -253,7 +257,7 @@ image::linux-caron.svg[Stock caron keyboard,link={atlas}/linux-caron.svg]
 
 === Space is not always the same as pressing the dead key twice
 
-Select a name for the full input chart. Compare acute + Space (a useful ASCII apostrophe) with acute pressed twice (the accent itself). Compare ring + Space (`°`, degree) with the Spanish ordinal (`º`, a different character).
+Select a name for the full input chart, or scroll to the <<print-gallery,print gallery>> to see them all inline. Compare acute + Space (a useful ASCII apostrophe) with acute pressed twice (the accent itself). Compare ring + Space (`°`, degree) with the Spanish ordinal (`º`, a different character).
 
 [cols="1,3,2,1,1",options="header"]
 |===
@@ -264,6 +268,10 @@ Select a name for the full input chart. Compare acute + Space (a useful ASCII ap
 |link:{atlas}/linux-tilde.svg[Tilde] |All: Shift+AltGr+backtick |less, equal, greater → ≲ ≃ ≳ |~ |~
 |link:{atlas}/linux-cedilla.svg[Cedilla] |All: AltGr+comma |c → ç; s → ş |¸ |¸
 |link:{atlas}/linux-ogonek.svg[Ogonek] |All: Shift+AltGr+comma |a → ą; e → ę |˛ |˛
+|link:{atlas}/linux-abovedot.svg[Dot above] |B: Shift+AltGr+1 |z → ż |˙ |˙
+|link:{atlas}/linux-doubleacute.svg[Double acute] |B: Shift+AltGr+2 |o → ő |˝ |˝
+|link:{atlas}/linux-macron.svg[Macron] |B: Shift+AltGr+3 |a → ā |¯ |¯
+|link:{atlas}/linux-stroke.svg[Stroke] |B: Shift+AltGr+slash |l → ł; equals → ≠ |/ |/
 |link:{atlas}/linux-abovering.svg[Ring above] |B: Shift+AltGr+backslash |a → å |° |°
 |link:{atlas}/linux-greek.svg[Greek] |A/B: Shift+AltGr+ISO; C: AltGr+ISO; D/E: Shift+AltGr+6 |m → μ; p → π |µ |µ
 |===
@@ -284,4 +292,79 @@ Compose matches the *symbol*, not the physical position. The WEur block therefor
 
 Caron followed by the *letter* `ü` is a two-symbol rule. Caron followed by *dead diaeresis*, then ordinary `u`, is a separate three-symbol rule that also gives `ǚ`. Neither changes caron + plain `u`, which gives `ǔ`. The core Romance repertoire does not depend on learning stacks like these.
 
-The reproducible source for this appendix is `/usr/share/X11/locale/en_US.UTF-8/Compose`, SHA-256 `a3077ce7fdae43776b9a485d8a9689c0bfeb0cd17348a87b7a06818e59554ea1`. Run `python3 docs/diacra-atlas/linux_compose.py` to redraw the ten Linux charts. The earlier link:DIACRA-PROPOSALS.md[Markdown atlas] remains available for comparison.
+The reproducible source for this appendix is `/usr/share/X11/locale/en_US.UTF-8/Compose`, SHA-256 `a3077ce7fdae43776b9a485d8a9689c0bfeb0cd17348a87b7a06818e59554ea1`. Run `python3 docs/diacra-atlas/linux_compose.py` to redraw the fourteen Linux charts. The earlier link:DIACRA-PROPOSALS.md[Markdown atlas] remains available for comparison.
+
+[[print-gallery]]
+[appendix]
+== Print gallery: the remaining keyboards
+
+The main layouts, their prefix charts, and the Linux circumflex and caron keyboards appear earlier in this document. The twelve Linux keyboards below follow the order of the Compose table above. Together they can be printed without opening any links. On each keycap, read left to right: the second key you press is on the left, its result on the right; the top pair uses Shift.
+
+=== Stock Linux Compose: second keystrokes
+
+.Acute — AltGr+apostrophe in every proposal
+image::linux-acute.svg[Linux dead acute keyboard]
+
+.Grave — AltGr+backtick in every proposal
+image::linux-grave.svg[Linux dead grave keyboard]
+
+.Diaeresis — Shift+AltGr+apostrophe in every proposal
+image::linux-diaeresis.svg[Linux dead diaeresis keyboard]
+
+.Tilde — Shift+AltGr+backtick in every proposal
+image::linux-tilde.svg[Linux dead tilde keyboard]
+
+.Cedilla — AltGr+comma in every proposal
+image::linux-cedilla.svg[Linux dead cedilla keyboard]
+
+.Ogonek — Shift+AltGr+comma in every proposal
+image::linux-ogonek.svg[Linux dead ogonek keyboard]
+
+.Dot above — Shift+AltGr+1 in revised B
+image::linux-abovedot.svg[Linux dead dot above keyboard]
+
+.Double acute — Shift+AltGr+2 in revised B
+image::linux-doubleacute.svg[Linux dead double acute keyboard]
+
+.Macron — Shift+AltGr+3 in revised B
+image::linux-macron.svg[Linux dead macron keyboard]
+
+.Stroke — Shift+AltGr+slash in revised B
+image::linux-stroke.svg[Linux dead stroke keyboard]
+
+.Ring above — Shift+AltGr+backslash in B
+image::linux-abovering.svg[Linux dead ring above keyboard]
+
+.Greek — Shift+AltGr+ISO in A/B; AltGr+ISO in C; Shift+AltGr+6 in D/E
+image::linux-greek.svg[Linux dead Greek keyboard]
+
+=== Historical comparison: the first draft of B
+
+These last two charts are *not* the implemented bindings. Compare them with <<writer,revised B>> to see the quotes move back to 9/0 and the daggers move behind the writer’s prefix.
+
+.Original B — main keyboard
+image::B.svg[Historical first draft of proposal B]
+
+.Original B — second stroke after AltGr+ISO
+image::B-symbols.svg[Historical first draft of the writer’s Symbols keyboard]
+
+=== Comparing Diacra, AltGr-WEur and EurKEY
+
+First read the two reference keyboards, then the three intersections. On an intersection chart, *gray means at least one of the two AltGr bindings differs*. A shared corner keeps its glyph or prefix name; a differing corner is blank. The left corners still identify the US key and are not part of the comparison.
+
+.AltGr-WEur reference. Compare the full keyboard with <<writer,revised B>>.
+image::altgr-weur.svg[Full AltGr-WEur ISO keyboard,link={atlas}/altgr-weur.svg]
+
+.EurKEY reference: stock XKB `eu(basic)` on a 105-key ISO keyboard. Compose on Shift+AltGr+M is the system Compose key, not Diacra’s Symbols prefix.
+image::eurkey.svg[Full EurKEY ISO keyboard,link={atlas}/eurkey.svg]
+
+.Diacra ∩ AltGr-WEur. On 8, the key is gray but `ß` remains: the shifted corner is the only one that differs.
+image::diacra-weur-shared.svg[Common AltGr bindings in Diacra and AltGr-WEur,link={atlas}/diacra-weur-shared.svg]
+
+.Diacra ∩ EurKEY. The equals key keeps both `×` and `÷`: same physical key, same modifiers.
+image::diacra-eurkey-shared.svg[Common AltGr bindings in Diacra and EurKEY,link={atlas}/diacra-eurkey-shared.svg]
+
+.All three. The quotes on 9/0 remain; the arithmetic pair on equals disappears because AltGr-WEur puts degree and dead ring there instead.
+image::three-layouts-shared.svg[AltGr bindings in the same position in all three layouts,link={atlas}/three-layouts-shared.svg]
+
+The charts compare 48 keys × two levels. Moving a glyph to another key or exchanging its shifted and unshifted positions is a difference. A dead key matches only the same prefix; these charts do not compare its whole composition table. The inputs are `layouts/diacra.toml`, `layouts/altgr-weur.toml`, and the compiled XKB `eu(basic)` map, including its inherited ISO key.

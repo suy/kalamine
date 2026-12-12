@@ -47,7 +47,7 @@
   name: doubleacute
   base: OoUuУу
   alt:  ŐőŰűӲӳ
-  alt_space: "”"  # U+201D RIGHT DOUBLE QUOTATION MARK
+  alt_space: "˝"  # U+02DD DOUBLE ACUTE ACCENT (X11 Compose)
   alt_self:  "˝"  # U+02DD DOUBLE ACUTE ACCENT
 
 - char: '*^'
